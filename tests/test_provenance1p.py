@@ -1,3 +1,4 @@
+import importlib.util
 from io import BytesIO
 from pathlib import Path
 import json
@@ -113,6 +114,28 @@ class ProvenanceTests(unittest.TestCase):
         self.assertFalse(p.preview_info(preview(32803)))
         with self.assertRaises(ValueError):
             p.preview_info(stream[:18]+struct.pack("<I",8)+stream[22:])
+
+    def test_padded_jpegs(self):
+        for padding in (bytes(233),b"\xff"*377):
+            self.assertTrue(p.has_end_marker(preview()+padding,104,109+len(padding)))
+        self.assertFalse(p.has_end_marker(preview()+bytes(2048),104,109+2048))
+        self.assertFalse(p.has_end_marker(preview(),109,109))
+
+    @unittest.skipUnless(importlib.util.find_spec("PIL"),"measurement requires Pillow")
+    def test_render_control(self):
+        from PIL import Image
+        def sample(colour):
+            out=BytesIO()
+            Image.new("RGB",(36,24),colour).save(out,format="JPEG",quality=100)
+            return out.getvalue()
+        sample1=sample("black")
+        sample2=sample("white")
+        match=p.compare_rendering(sample1,sample1+bytes(233))
+        self.assertEqual(match["native"]["rgb_mae"],0)
+        self.assertEqual(match["p95_absolute"],0)
+        miss=p.compare_rendering(sample1,sample2)
+        self.assertEqual(miss["native"]["rgb_mae"],255)
+        self.assertEqual(miss["fraction_above_8"],1)
 
     def test_late_fields_and_private_output(self):
         with TemporaryDirectory() as folder:

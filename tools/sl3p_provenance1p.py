@@ -135,6 +135,12 @@ def pair(dng,jpeg):
                 both_report_421=target,reference_candidate=consistent and target)
 
 
+def has_end_marker(data,start,end):
+    # The camera can finish a block with padding after EOI. The image decoder
+    # independently checks the stream in measurement mode.
+    return b"\xff\xd9" in data[max(start,end-1024):end]
+
+
 def preview_info(data,jpeg=None,measure=False):
     """Inspect only in-bounds single-strip JPEG previews in IFD0 and its SubIFDs."""
     order={b"II*\0":"<",b"MM\0*":">"}.get(data[:4])
@@ -172,12 +178,12 @@ def preview_info(data,jpeg=None,measure=False):
         size=values.get(514,values.get(279,0))
         end=off+size
         if (not values.get(256) or not values.get(257) or off<8 or not 4<=size<=64*PREFIX
-                or end>len(data) or data[off:off+2]!=b"\xff\xd8" or data[end-2:end]!=b"\xff\xd9"):
+                or end>len(data) or data[off:off+2]!=b"\xff\xd8" or not has_end_marker(data,off,end)):
             continue
         info=dict(width=values[256],height=values[257],bytes=size)
         if jpeg is not None:
             info["identical_file"]=size==len(jpeg) and memoryview(data)[off:end]==memoryview(jpeg)
-        if measure and jpeg is not None:
+        if measure and jpeg is not None and values[256]*values[257]<=64_000_000:
             info["comparison"]=compare_rendering(data[off:end],jpeg)
         previews.append(info)
     return sorted(previews,key=lambda x:x["width"]*x["height"],reverse=True)
@@ -200,9 +206,23 @@ def compare_rendering(preview,jpeg):
     if abs((w*y)/(x*h)-1)>0.005:
         return {"skipped":"aspect ratio differs"}
     diff=np.abs(a-b)
-    return dict(size=[360,240],rgb_mae=round(float(diff.mean()),4),
+    stats=dict(size=[360,240],rgb_mae=round(float(diff.mean()),4),
                 p95_absolute=round(float(np.percentile(diff,95)),3),
                 fraction_above_8=round(float((diff>8).mean()),5))
+    if (w,h)==(x,y):
+        # Full decoded grid, no registration or colour-space conversions.
+        counts=np.zeros(256,dtype=np.int64)
+        with Image.open(BytesIO(preview),formats=["JPEG"]) as left, \
+             Image.open(BytesIO(jpeg),formats=["JPEG"]) as right:
+            for top in range(0,h,128):
+                rect=(0,top,w,min(top+128,h))
+                aa=np.asarray(left.crop(rect),dtype=np.int16)
+                bb=np.asarray(right.crop(rect),dtype=np.int16)
+                counts+=np.bincount(np.abs(aa-bb).ravel(),minlength=256)
+        stats["native"]=dict(size=[w,h],rgb_mae=round(float(counts@np.arange(256)/counts.sum()),5),
+                             p95_absolute=int(np.searchsorted(counts.cumsum(),counts.sum()*0.95)),
+                             fraction_above_8=round(float(counts[9:].sum()/counts.sum()),6))
+    return stats
 
 
 def local(dng_path,jpeg_path=None,measure=False):
@@ -306,7 +326,7 @@ def public():
             errors[label+"_"+str(getattr(e,"code",type(e).__name__))]+=1
             return None
     # The second JPEG's published exposure matches the leading DNG. Check all fields.
-    raw=attempt("raw_zip",lambda:first_raw(prefix(RAW,12*PREFIX),12*PREFIX))
+    raw=attempt("raw_zip",lambda:first_raw(prefix(RAW,24*PREFIX),24*PREFIX))
     dng=attempt("raw_tags",lambda:read_header(raw)) if raw else None
     if dng:
         found.append(dict(source="Fotopolis RAW",metadata=summary(dng)))
@@ -322,7 +342,8 @@ def public():
                 checks=pair(dng,r)
                 print("PAIR",file,json.dumps(checks),flush=True)
                 if (checks["metadata_consistent"] and version(dng) is not None and
-                        version(dng)==version(r) and jpeg[-2:]==b"\xff\xd9"):
+                        version(dng)==version(r) and file==PARTNER):
+                    print("DATA inputs",len(raw),len(jpeg),json.dumps(preview_info(raw)),flush=True)
                     info=attempt("render",lambda:preview_info(raw,jpeg,True))
                     print("REFERENCE",json.dumps(info),flush=True)
             break
