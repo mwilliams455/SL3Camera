@@ -16,6 +16,9 @@ import zipfile
 from sl3p_loader_source_probe import acquire
 
 SOURCE = "https://leica-camera.com/sites/default/files/pm-28366-20260612_LeicaSL3_OSS.zip"
+SOURCE_HASH = "36bb3e858170808a7f9eaa40837626c941ef446363766bc98cdb1ccd964aad80"
+Q3 = {"u-boot.tar.gz": "e4200181e51c181e995c021525ed736ede059c60441daa5b37d6cb34dfe4ec8e",
+      "linux-4.19.124.tar.gz": "f43dc669b74253760e3b2560dbc2456844a783e965dc890fd9fc1a206ce47d00"}
 MAX_MEMBER = 16 << 20
 MAX_OUTER_MEMBER = 256 << 20
 TARGETS = ("mc7251", "mc7231", "mc7241", "postboot1_r", "postboot3_r", "postboot5_r",
@@ -70,7 +73,7 @@ def scan_tar(raw, expected):
             for token in sorted(found):
                 term = token.decode()
                 hits[term] += 1
-                if len(first.setdefault(term, [])) < 3:
+                if len(first.setdefault(term, [])) < 10:
                     first[term].append(name)
     return dict(counts=counts, matching_whole_sections=matching, token_files=hits,
                 sample_paths=first, model_paths=model_paths, config_addresses=addresses)
@@ -78,6 +81,8 @@ def scan_tar(raw, expected):
 
 def main():
     data = acquire(SOURCE, None)
+    if sha256(data).hexdigest() != SOURCE_HASH:
+        raise ValueError("source changed")
     print("SL3_OSS", len(data), sha256(data).hexdigest(), flush=True)
     expected = {}
     path = Path(__file__).resolve().parents[1]/"evidence/SL3P_421_COMPARISON_BASELINE.json"
@@ -90,16 +95,22 @@ def main():
             raise ValueError("outer archive limit")
         print("SL3_FILES", len(members), json.dumps([[m.filename[:180], m.file_size]
               for m in members[:100]]), flush=True)
+        checked = []
         for m in members:
             name = m.filename
             if not (name.lower().endswith((".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".tgz"))
                     and m.file_size <= MAX_OUTER_MEMBER):
-                continue
+                raise ValueError("unexpected archive member")
             raw = z.read(m)
             print("SL3_TAR", json.dumps([name[:180], sha256(raw).hexdigest()]), flush=True)
-            if re.search("u-?boot|linux|milbeaut|socionext|pvc04|leica|camera|update",
-                         name.rsplit("/", 1)[-1], re.I):
-                print("SL3_SCAN", json.dumps([name[:180], scan_tar(raw, expected)]), flush=True)
+            part = name.rsplit("/", 1)[-1]
+            if part in Q3:
+                if sha256(raw).hexdigest() != Q3[part]:
+                    raise ValueError("Q3 comparison mismatch")
+                checked.append(part)
+            print("SL3_SCAN", json.dumps([name[:180], scan_tar(raw, expected)]), flush=True)
+        if sorted(checked) != sorted(Q3):
+            raise ValueError("missing source comparison")
 
 
 if __name__ == "__main__":
