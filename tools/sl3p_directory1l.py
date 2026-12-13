@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Offline public-signature experiment on nested Leica UPD directories.
+
+Run against an explicit local file or select a named official comparison.
+Only publish hashes, indices, lengths and control outcomes. No private keys,
+payload decoding, device access, firmware writing or execution.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import struct
+import tempfile
+from pathlib import Path
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec, utils
+
+from sl3p_inspect import DIRECTORY, INNER, STRIDE, Firmware, inspect
+from sl3p_loader_source_probe import acquire
+
+# SECP256R1 public curve parameters. All arithmetic here uses public data.
+P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff
+N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+B = 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b
+G = (0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296,
+     0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5)
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / "evidence/SL3P_421_COMPARISON_BASELINE.json"
+SOURCES = {
+    "SL3P_422.lfu": ("MC7251", "29efcbca8b6391964932ef560c492325f4866567303a84f8ecc623688dda4f31"),
+    "SL3P_500.lfu": ("MC7251", None),
+    "SL3__420.lfu": ("MC7231", "120a43f442036f62c0092d8976342e264082cfd45f0c3e8471c705efb40a6bc5"),
+    "SL3S_420.lfu": ("MC7241", "8b7b25c0cf4a0c6dfbada83010ddb1bf2babb3189b9ae3f116d6364956666330"),
+    "Q3___411.lfu": ("DC1231", "c6eb3eab11b4388e26f2b9e8662393f696accf2436f44b55a159a7038b6e07a7"),
+}
+URL = "https://leica-camera.com/sites/default/files/"
+
+
+def digest(data):
+    return hashlib.sha256(data).digest()
+
+
+def add(a, b):
+    if a is None:
+        return b
+    if b is None:
+        return a
+    x, y = a
+    u, v = b
+    if x == u and (y + v) % P == 0:
+        return None
+    if x == u:
+        slope = (3*x*x - 3) * pow(2*y, -1, P) % P
+    else:
+        slope = (v-y) * pow(u-x, -1, P) % P
+    xx = (slope*slope - x - u) % P
+    return xx, (slope*(x-xx)-y) % P
+
+
+def mul(point, scalar):
+    result = None
+    scalar %= N
+    while scalar:
+        if scalar & 1:
+            result = add(result, point)
+        point = add(point, point)
+        scalar >>= 1
+    return result
+
+
+def verifies(point, r, s, prehash):
+    key = ec.EllipticCurvePublicNumbers(*point, ec.SECP256R1()).public_key()
+    try:
+        key.verify(utils.encode_dss_signature(r, s), prehash,
+                   ec.ECDSA(utils.Prehashed(hashes.SHA256())))
+    except InvalidSignature:
+        return False
+    return True
+
+
+def candidates(r, s, prehash):
+    """SEC 1 §4.1.6 public verification points. One sample cannot identify a signer."""
+    if len(prehash) != 32 or not (0 < r < N and 0 < s < N):
+        raise ValueError("invalid signature scalars or digest size")
+    z = int.from_bytes(prehash, "big")
+    inv = pow(r, -1, N)
+    minus_z_g = mul(G, -z*inv)
+    for x in range(r, P, N):
+        w = (x**3 - 3*x + B) % P
+        y = pow(w, (P+1)//4, P)
+        if y*y % P != w:
+            continue
+        for py in (y, -y % P):
+            point = add(mul((x, py), s*inv), minus_z_g)
+            if point is not None:
+                if not verifies(point, r, s, prehash):
+                    raise ValueError("independent ECDSA verification failed")
+                yield point
+
+
+def fingerprint(point):
+    return digest(b"".join(v.to_bytes(32, "little") for v in point)).hex()
+
+
+def extent_report(extent, sig, gap):
+    """Use the GX9 convention as a hypothesis. No raw values are returned."""
+    if len(extent) < 0x4c + STRIDE or len(sig) != 64:
+        raise ValueError("short signed data or signature")
+    count = struct.unpack_from("<I", extent, 0x48)[0]
+    if len(extent) != 0x4c + count*STRIDE or not extent.startswith(b"UPD\0"):
+        raise ValueError("bad directory extent")
+    r = int.from_bytes(sig[:32], "little")
+    s = int.from_bytes(sig[32:], "little")
+    h = digest(extent)
+    variants = {
+        "digest_in_network_order": h,
+        "directory_only": digest(extent[0x4c:])[::-1],
+        "omit_last_record": digest(extent[:-STRIDE])[::-1],
+    }
+    if gap:
+        variants["include_gap"] = digest(extent + gap)[::-1]
+    # Change a symbol in the final record of a transient copy.
+    for tag, pos in (("last_name", -STRIDE), ("last_hash", -STRIDE+28),
+                     ("last_metadata", -STRIDE+60), ("last_byte", -1)):
+        altered = bytearray(extent)
+        altered[pos] ^= 1
+        variants[tag] = digest(altered)[::-1]
+    reports = {}
+    for point in candidates(r, s, h[::-1]):
+        controls = {k: verifies(point, r, s, v) for k, v in variants.items()}
+        controls["change_signature"] = verifies(point, r, s ^ 1, h[::-1])
+        reports[fingerprint(point)] = [k for k, accepted in controls.items() if accepted]
+    return {"start": INNER, "end_exclusive": INNER+len(extent), "length": len(extent),
+            "sha256": h.hex(), "gap_size": len(gap), "gap_all_zero": not any(gap),
+            "control_names": [*variants, "change_signature"],
+            "public_fingerprint_to_controls_accepted": reports}
+
+
+def baseline_compare(rows, base):
+    """Compare by name + ordinal so repeated postboot names cannot collapse."""
+    def identify(items):
+        counts = {}
+        for row in items:
+            name = row["name"]
+            counts[name] = counts.get(name, 0)+1
+            yield (name, counts[name]), row
+    old = dict(identify(dict(zip(base["columns"], x, strict=True)) for x in base["sections"]))
+    new = dict(identify(rows))
+    out = {"changed_content_or_size": [], "changed_flags": [], "shifted": [],
+           "unchanged_protected": [], "same_stored_protected": [], "same_metadata_protected": [],
+           "added": [], "removed": [], "verified_nonconstant": [], "lut": []}
+    for key, a in old.items():
+        if key not in new:
+            out["removed"].append([a["index"], a["name"]])
+    for key, b in new.items():
+        j = b["index"]
+        if b["classification"] == "hash_verified_bytes":
+            out["verified_nonconstant"].append(j)
+        if b["name"].startswith("lut"):
+            out["lut"].append([j, b["name"], b["size"], b["classification"], b["constant_fill_byte"]])
+        if key not in old:
+            out["added"].append([j, b["name"]])
+            continue
+        a = old[key]
+        i = a["index"]
+        if i != j:
+            out["shifted"].append([i, j])
+        if a["flags"] != b["flags"]:
+            out["changed_flags"].append(i)
+        if (a["expected_sha256"], a["size"]) != (b["stored_sha256"], b["size"]):
+            out["changed_content_or_size"].append(i)
+        elif a["flags"] == b["flags"] == 3:
+            out["unchanged_protected"].append(i)
+        if a["flags"] == b["flags"] == 3:
+            if a["stored_payload_sha256"] == b["payload_sha256_after_outer_transform"]:
+                out["same_stored_protected"].append(i)
+            if a["metadata16_sha256"] == digest(bytes.fromhex(b["unknown_16_bytes"])).hex():
+                out["same_metadata_protected"].append(i)
+    return out
+
+
+def analyze(path, model=None, pin=None):
+    inv = inspect(path)
+    if pin is not None and inv["input_sha256"] != pin:
+        raise ValueError("unexpected input identity")
+    if model is not None and model != inv["internal_identifier"]:
+        raise ValueError("unexpected model")
+    fw = Firmware(path)
+    n = inv["directory"]["entry_count"]
+    end = DIRECTORY + n*STRIDE
+    start = inv["directory"]["data_start"]
+    if start-end > 65536:
+        raise ValueError("unexpected header padding")
+    h = fw.read(0, start)
+    if h[:64] != h[INNER:INNER+64]:
+        raise ValueError("repeated header mismatch")
+    records = inv["sections"]
+    base = json.loads(BASELINE.read_text())
+    return {"sha256": inv["input_sha256"], "bytes": fw.size, "model": inv["internal_identifier"],
+            "version_bytes": inv["raw_version_bytes_hex"],
+            "mode_fields": [struct.unpack_from("<I", h, i)[0] for i in (0x2c, 0x34)],
+            "count": n, "crc_ok": inv["crc32_region"]["matches"],
+            "by_flags": inv["counts"]["by_flags"],
+            "directory": extent_report(h[INNER:end], h[0x220:0x260], h[end:]),
+            "relative_to_421": baseline_compare(records, base)}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    choice = p.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--local", type=Path)
+    choice.add_argument("--official", nargs="+", choices=SOURCES)
+    args = p.parse_args()
+    if args.local:
+        print(json.dumps(analyze(args.local), indent=2))
+        return
+    completed = 0
+    for name in args.official:
+        model, pin = SOURCES[name]
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp)/name
+                path.write_bytes(acquire(URL+name, None))
+                report = analyze(path, model, pin)
+        except (OSError, ValueError, TimeoutError) as exc:
+            print("UNAVAILABLE", name, type(exc).__name__, getattr(exc, "code", ""), flush=True)
+            continue
+        print("DIRECTORY1L", name, json.dumps(report, separators=(",", ":")), flush=True)
+        completed += 1
+    if not completed:
+        raise SystemExit("No verified comparison input")
+
+
+if __name__ == "__main__":
+    main()
