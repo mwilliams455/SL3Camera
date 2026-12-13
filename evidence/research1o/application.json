@@ -1,0 +1,95 @@
+{
+  "name": "RESEARCH1O",
+  "parent": "59ab7413b5f3bb9d7b5e8e561397aa57834ac8e5",
+  "tested": "aad4b906eb38ee572a438f64f08c2b68b68d99af",
+  "jobs": [
+    49103832853,
+    49104015259
+  ],
+  "local": {
+    "package": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8",
+    "signed_target": "9f2dce3c11358b173cacb382876400d1642cd67bbbf19130e654960d7e294718",
+    "size": 16777216,
+    "offset": 47061504,
+    "grid": 8192,
+    "block": 131072,
+    "edges": 58,
+    "normalised": {
+      "section_sha256": "ba99c9161eac9d66c78643b53da95e29279212e866f0ab43c1c7dde3b1a1bae1",
+      "windows": {
+        "tested": 52219,
+        "matched": []
+      },
+      "record_sequences": {
+        "ranges": 439,
+        "tested": 876,
+        "matched": []
+      }
+    },
+    "as_stored": {
+      "section_sha256": "123487055999f37fa4467eba56a5e9a70d8dba17820046a06f3775f2d6b86644",
+      "windows": {
+        "tested": 52219,
+        "matched": []
+      },
+      "record_sequences": {
+        "ranges": 439,
+        "tested": 876,
+        "matched": []
+      }
+    },
+    "control": {
+      "name": "lut_data",
+      "size": 8781824,
+      "verified": true
+    }
+  },
+  "fragment_tests": {
+    "as_stored": {
+      "sequences": 439,
+      "fragments": 1490,
+      "bare_blocks": 0,
+      "rebuilt_matches": []
+    },
+    "normalised": {
+      "sequences": 439,
+      "fragments": 1490,
+      "bare_blocks": 0,
+      "rebuilt_matches": []
+    }
+  },
+  "official": {
+    "source": "36bb3e858170808a7f9eaa40837626c941ef446363766bc98cdb1ccd964aad80",
+    "target": "9f2dce3c11358b173cacb382876400d1642cd67bbbf19130e654960d7e294718",
+    "minimum": 131072,
+    "archives": 47,
+    "counts": {
+      "direct_matches": 0,
+      "rebuilt_matches": 0,
+      "complete": 0,
+      "bare_block_shape": 0,
+      "files": 115321,
+      "bytes": 1291406591,
+      "largest_file": 14151474,
+      "below_minimum": 113679,
+      "tested": 940
+    },
+    "lens_control": {
+      "available": false,
+      "http": 502
+    },
+    "current_lens": {
+      "release": "5.0.0",
+      "section": 33,
+      "source_bytes": 7205527,
+      "target_bytes": 20971520,
+      "match": "pad_00"
+    }
+  },
+  "decoded_section_recovered": false,
+  "notes": [
+    "Window checks count offsets separately in two representations.",
+    "Candidate classes can overlap. Counts are comparisons, not unique payloads.",
+    "A different arrangement or content still under protection is outside these checks."
+  ]
+}

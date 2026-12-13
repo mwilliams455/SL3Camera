@@ -2,19 +2,18 @@
 
 SL3-P firmware research for a future device-independent photographic renderer.
 
-**Current research branch · RESEARCH1N**
+**Current research branch · RESEARCH1O**
 
-The original SL3-P 4.2.1 and official 5.0.0 packages have different signed identities for section 6, `compress_pr`. Removing the outer wrapper leaves the section protected. The read-only candidate checker tests a complete proposed section against its signed identity before attempting the related application's compression and colour layout.
+The original 4.2.1 application section was isolated and compared byte-for-byte with its source. It remains protected. The 16 MiB signed content identity did not match either stored representation, any tested overlapping window or the reconstruction attempts.
 
-- [Application survey and colour evidence](docs/RESEARCH1N_REPORT.md)
-- [Measured section identities](evidence/research1n/surveys.json)
+- [Application recovery checks and remaining limits](docs/RESEARCH1O_REPORT.md)
 - [Current status](docs/RESEARCH_STATUS.md)
-- [Recognition group and program layout](docs/RESEARCH1M_REPORT.md)
-- [Signed SL3-P directories](docs/RESEARCH1L_REPORT.md)
+- [Aggregate results](evidence/research1o/application.json)
+- [Application layout study and candidate checks](docs/RESEARCH1N_REPORT.md)
+- [Recognition models and system program](docs/RESEARCH1M_REPORT.md)
+- [Directory signatures](docs/RESEARCH1L_REPORT.md)
 
-With the dependencies in `requirements.txt`, run `python -m unittest discover -s tests -q`. All 395 tests passed locally and on GitHub. To check the private original, run `python tools/sl3p_compress_pr1n.py --package "$SL3P_421"`. The full-scale decompression test uses synthetic data. No Leica renderer or tracking code was recovered.
-
-Keep firmware, payloads, raw cryptographic fields, photos, Looks and credentials out of Git.
+Install the dependencies in `requirements.txt` and run `python -m unittest discover -s tests -q`. All 411 tests passed locally and in CI. Keep original firmware, extracted sections, private photos, credentials and raw cryptographic fields out of Git.
 
 ## Earlier work on lens firmware
 
