@@ -74,3 +74,38 @@ class MapTests(unittest.TestCase):
         for bad in ["http://"+c.HOST, "https://user@"+c.HOST, "https://"+c.HOST+".example.org"]:
             with self.assertRaises(ValueError):
                 c.checked_url(bad)
+
+    def test_pins_cover_downloads(self):
+        self.assertEqual(c.PINS.keys(), c.PACKAGES.keys())
+        for pair in c.PINS.values():
+            self.assertEqual([len(bytes.fromhex(x)) for x in pair], [32, 32])
+
+    def test_pin_is_binding(self):
+        pin = hashlib.sha256(b"test").hexdigest()
+        self.assertEqual(c.require_hash(b"test",pin),pin)
+        with self.assertRaises(ValueError):
+            c.require_hash(b"tesu",pin)
+
+    def test_digest_order(self):
+        a = c.inventory_fingerprint([row(0), row(1,expected="b"*64)])
+        b = c.inventory_fingerprint([row(0,expected="b"*64),row(1)])
+        self.assertNotEqual(a,b)
+        self.assertEqual(a,hashlib.sha256(bytes.fromhex("aa"*32+"bb"*32)).hexdigest())
+
+    def test_digest_gaps(self):
+        with self.assertRaises(ValueError):
+            c.inventory_fingerprint([row(0),row(2)])
+
+    def test_digest_incomplete(self):
+        with self.assertRaises(ValueError):
+            c.inventory_fingerprint([row(0,expected="aa"*8)])
+
+    def test_model_subset(self):
+        ref = [row(35,"hm_d_ddr"),row(50,"hm_d_nw_1st"),row(58,"hm_d_reid",expected="b"*64)]
+        result = c.model_matches(ref, [row(57,"other"),row(58,"hm_d_nw_9th")])
+        self.assertEqual(result,dict(baseline_count=2,matched_indices=[50],distinct_bytes=16))
+
+    def test_moved_reid(self):
+        ref = [row(58,"hm_d_reid")]
+        against = [row(58,"hm_d_nw_9th",expected="b"*64), row(59,"hm_d_reid")]
+        self.assertEqual(c.compare(ref,against)["matches"][0][-1], [[59,"hm_d_reid",3,False]])
