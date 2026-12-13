@@ -1,0 +1,261 @@
+{
+  "stage": "RESEARCH1P",
+  "date": "2026-12-13",
+  "baseline_revision": "27b73a0d26f793939d5667dbb76209f5529bcd2f",
+  "analysis_revision": "b2fcd5f4b5152cc33843a6324294a8b0e73bc48d",
+  "ci_run": 49106488399,
+  "tests": 423,
+  "original_lfu_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8",
+  "original_directory_rechecked": 61,
+  "external_sl3_report": {
+    "source_commit": "8f625cfabb31e8a71177b86e2b63a69c686de5e8",
+    "comparison_sha256": "eb534bf7e42a3385b30c023b181fec31bd4a45579478fc461d614a706405552c",
+    "model": "MC7231",
+    "entries": 61,
+    "comparison_section6_sha256": "239ab6975094df85ffa74275806de40b457b8e4d1224f8063706683a5e55f88f",
+    "original_section6_sha256": "9f2dce3c11358b173cacb382876400d1642cd67bbbf19130e654960d7e294718",
+    "original_section6_matches": [],
+    "original_nonempty": 57,
+    "original_matching_indices": [
+      8,
+      10,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34,
+      36,
+      37,
+      41,
+      42,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      60
+    ]
+  },
+  "application_recovered": false,
+  "fotopolis": {
+    "headers": [
+      {
+        "source": "Fotopolis RAW",
+        "metadata": {
+          "width": 720,
+          "height": 480,
+          "make": "LEICA CAMERA AG",
+          "model": "LEICA SL3-P",
+          "orientation": 1,
+          "software": "4.1.0",
+          "dng_version": "1.4.0.0",
+          "unique_model": "LEICA SL3-P",
+          "exposure": "1/1250",
+          "f_number": "4",
+          "iso": 3200,
+          "focal_length": "600",
+          "exif_width": 8160,
+          "exif_height": 5432,
+          "white_balance": 1
+        }
+      },
+      {
+        "source": "fotopolis.pl",
+        "example": "0/5/4/258054-L1052271.JPG",
+        "metadata": {
+          "make": "LEICA CAMERA AG",
+          "model": "LEICA SL3-P",
+          "orientation": 1,
+          "software": "4.1.0",
+          "exposure": "1/1250",
+          "f_number": "4",
+          "iso": 3200,
+          "focal_length": "600",
+          "exif_width": 8144,
+          "exif_height": 5424,
+          "white_balance": 1
+        }
+      },
+      {
+        "source": "fotopolis.pl",
+        "example": "0/5/6/258056-L1052345.JPG",
+        "metadata": {
+          "make": "LEICA CAMERA AG",
+          "model": "LEICA SL3-P",
+          "orientation": 1,
+          "software": "4.1.0",
+          "exposure": "1/2500",
+          "f_number": "4",
+          "iso": 200,
+          "focal_length": "600",
+          "exif_width": 5360,
+          "exif_height": 3568,
+          "white_balance": 1
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "example": "0/5/4/258054-L1052271.JPG",
+        "conflicts": [],
+        "missing": [],
+        "metadata_consistent": true,
+        "both_report_421": false,
+        "reference_candidate": false
+      },
+      {
+        "example": "0/5/6/258056-L1052345.JPG",
+        "conflicts": [
+          "capture",
+          "subsecond",
+          "exposure",
+          "iso"
+        ],
+        "missing": [],
+        "metadata_consistent": false,
+        "both_report_421": false,
+        "reference_candidate": false
+      }
+    ],
+    "dng_leading_bytes": 25165824,
+    "partner_jpeg_bytes": 23108608,
+    "preview_comparisons": [
+      {
+        "width": 8144,
+        "height": 5424,
+        "bytes": 9648037,
+        "identical_file": false,
+        "comparison": {
+          "size": [
+            360,
+            240
+          ],
+          "rgb_mae": 0.1254,
+          "p95_absolute": 1,
+          "fraction_above_8": 0,
+          "native": {
+            "size": [
+              8144,
+              5424
+            ],
+            "rgb_mae": 1.47631,
+            "p95_absolute": 4,
+            "fraction_above_8": 0.00009
+          }
+        }
+      },
+      {
+        "width": 1620,
+        "height": 1080,
+        "bytes": 316999,
+        "identical_file": false,
+        "comparison": {
+          "size": [
+            360,
+            240
+          ],
+          "rgb_mae": 0.8722,
+          "p95_absolute": 3,
+          "fraction_above_8": 0.00372
+        }
+      },
+      {
+        "width": 720,
+        "height": 480,
+        "bytes": 70627,
+        "identical_file": false,
+        "comparison": {
+          "size": [
+            360,
+            240
+          ],
+          "rgb_mae": 1.2612,
+          "p95_absolute": 3,
+          "fraction_above_8": 0.00337
+        }
+      }
+    ]
+  },
+  "dpreview": {
+    "frame_1": {
+      "dng": {
+        "width": 720,
+        "height": 480,
+        "make": "LEICA CAMERA AG",
+        "model": "LEICA SL3-P",
+        "orientation": 1,
+        "software": "4.2.0-t-alpha.11",
+        "dng_version": "1.4.0.0",
+        "unique_model": "LEICA SL3-P",
+        "exposure": "1/125",
+        "f_number": "13",
+        "iso": 125,
+        "focal_length": "76",
+        "exif_width": 8160,
+        "exif_height": 5432,
+        "white_balance": 0
+      },
+      "dng_reports_421": false,
+      "jpeg": {
+        "make": "LEICA CAMERA AG",
+        "model": "LEICA SL3-P",
+        "software": "Adobe Photoshop Camera Raw 18.3.1 (Macintosh)",
+        "exposure": "1/125",
+        "f_number": "13",
+        "iso": 125,
+        "focal_length": "76",
+        "white_balance": 0
+      },
+      "checks": {
+        "conflicts": [],
+        "missing": [
+          "orientation"
+        ],
+        "metadata_consistent": true,
+        "both_report_421": false,
+        "reference_candidate": false
+      },
+      "previews": [
+        {
+          "width": 8144,
+          "height": 5424,
+          "bytes": 5767283,
+          "identical_file": false
+        },
+        {
+          "width": 1620,
+          "height": 1080,
+          "bytes": 277426,
+          "identical_file": false
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "bytes": 75485,
+          "identical_file": false
+        }
+      ]
+    },
+    "jpeg_software_by_frame": {
+      "24": "4.2.0-t-alpha.11",
+      "62": "4.2.0-t-beta.4"
+    }
+  },
+  "verified_421_reference_count": 0
+}

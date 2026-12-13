@@ -2,10 +2,12 @@
 
 SL3-P firmware research for a future device-independent photographic renderer.
 
-**Current research branch · RESEARCH1O**
+**Current research branch · RESEARCH1P**
 
 The original 4.2.1 application section was isolated and compared byte-for-byte with its source. It remains protected. The 16 MiB signed content identity did not match either stored representation, any tested overlapping window or the reconstruction attempts.
 
+- [Checking a published application directory and matching SL3-P photos](docs/RESEARCH1P_REPORT.md)
+- [Current measurements](evidence/research1p/provenance.json)
 - [Application recovery checks and remaining limits](docs/RESEARCH1O_REPORT.md)
 - [Current status](docs/RESEARCH_STATUS.md)
 - [Aggregate results](evidence/research1o/application.json)
@@ -13,7 +15,7 @@ The original 4.2.1 application section was isolated and compared byte-for-byte w
 - [Recognition models and system program](docs/RESEARCH1M_REPORT.md)
 - [Directory signatures](docs/RESEARCH1L_REPORT.md)
 
-Install the dependencies in `requirements.txt` and run `python -m unittest discover -s tests -q`. All 411 tests passed locally and in CI. Keep original firmware, extracted sections, private photos, credentials and raw cryptographic fields out of Git.
+Install the dependencies in `requirements.txt` and run `python -m unittest discover -s tests -q`. Install Pillow for optional JPEG measurements. All 423 tests passed locally and in CI. Keep original firmware, extracted sections, private photos, credentials and raw cryptographic fields out of Git.
 
 ## Earlier work on lens firmware
 
