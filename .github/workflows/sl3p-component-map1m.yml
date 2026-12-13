@@ -6,6 +6,9 @@ on:
     paths:
       - 'tools/sl3p_component_map1m.py'
       - 'tests/test_component_map1m.py'
+      - 'tools/sl3p_program_layout1m.py'
+      - 'tests/test_program_layout1m.py'
+      - 'evidence/research1m/cameras.json'
       - '.github/workflows/sl3p-component-map1m.yml'
 permissions: {contents: read}
 jobs:
@@ -19,4 +22,20 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -q
       - name: Check published component inventories against the 4.2.1 baseline
-        run: python tools/sl3p_component_map1m.py --vendor S5m2XV27 S5m2_V37 S1Rm2V16 S1m2_V15
+        shell: bash
+        run: |
+          set -eo pipefail
+          python tools/sl3p_component_map1m.py --vendor S5m2XV27 S5m2_V37 S1Rm2V16 S1m2_V15 | tee "$RUNNER_TEMP/map.log"
+          python - "$RUNNER_TEMP/map.log" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          rows = {}
+          for line in Path(sys.argv[1]).read_text().splitlines():
+              tag, stem, value = line.split(" ",2)
+              if tag != "MAP1M" or stem in rows:
+                  raise SystemExit("Unexpected or repeated record")
+              rows[stem] = json.loads(value)
+          if rows != json.loads(Path("evidence/research1m/cameras.json").read_text()):
+              raise SystemExit("Archived and fresh measurements differ")
+          print("All four archived measurements reproduced")
+          PYTHON
