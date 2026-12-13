@@ -1,0 +1,1229 @@
+{
+  "name": "RESEARCH1L",
+  "baseline": "d31f34058adab3ff29d3e1fe406ace5cb3719841",
+  "source": "d47a38026493ec073846f9b52dbb0f2e585248a9",
+  "runs": {
+    "directory_discovery": 49098667763,
+    "directory_replication": 49098965789,
+    "pinned": 49099249385,
+    "oss_all": 49099027270,
+    "old422": 36411222600
+  },
+  "tests": {
+    "inherited": 313,
+    "total": 337
+  },
+  "point_sha256_le": "b4e0310ee76b39cd6c7f4f340823f80abfe40356bb70ab96bed9ea4fc9b32c3e",
+  "signed_input_scope": "UPD repeated header and 92-byte records, after outer normalization",
+  "raw_material_included": false,
+  "private_signing_or_payload_key_recovered": false,
+  "original": {
+    "sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8",
+    "bytes": 201752064,
+    "model": "MC7251",
+    "version_bytes": "21042104",
+    "mode_fields": [
+      3,
+      3
+    ],
+    "count": 61,
+    "crc_ok": true,
+    "by_flags": {
+      "2": 15,
+      "3": 46
+    },
+    "directory": {
+      "start": 672,
+      "end_exclusive": 6360,
+      "length": 5688,
+      "sha256": "23f6b6195ae456f93711b17c3a281edc2a0e1a208680eec9f33b97c66b01a727",
+      "gap_size": 296,
+      "gap_all_zero": true,
+      "control_names": [
+        "digest_in_network_order",
+        "directory_only",
+        "omit_last_record",
+        "include_gap",
+        "last_name",
+        "last_hash",
+        "last_metadata",
+        "last_byte",
+        "change_signature"
+      ],
+      "pinned_signer_verified": true,
+      "per_record_controls": {
+        "tested": 61,
+        "accepted": []
+      },
+      "public_fingerprint_to_controls_accepted": {
+        "b4e0310ee76b39cd6c7f4f340823f80abfe40356bb70ab96bed9ea4fc9b32c3e": [],
+        "3b252a73e3f7b5af8ae75fbadb43940f0ee387c69d135ecacbec850d428a8dc7": []
+      }
+    },
+    "relative_to_421": {
+      "changed_content_or_size": [],
+      "changed_flags": [],
+      "shifted": [],
+      "unchanged_protected": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "same_stored_protected": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "same_metadata_protected": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "added": [],
+      "removed": [],
+      "verified_nonconstant": [],
+      "lut": [
+        [
+          43,
+          "lut_data",
+          8781824,
+          "verified_fill",
+          0
+        ]
+      ]
+    },
+    "changed_vs_422_common": [
+      5,
+      6,
+      7,
+      9,
+      11,
+      13,
+      18,
+      31
+    ],
+    "focus": [
+      [
+        1,
+        "loader1",
+        131072,
+        "2fec1d71c21276a7d42f5183bc0fceeb8f7b59f97d1ec7f87b8742b3a09a0d97"
+      ],
+      [
+        5,
+        "program",
+        46923776,
+        "59a28297b6d487bbb4993d7f891d59cea0915af331bf0e6ea526788beef1dcfe"
+      ],
+      [
+        6,
+        "compress_pr",
+        16777216,
+        "9f2dce3c11358b173cacb382876400d1642cd67bbbf19130e654960d7e294718"
+      ],
+      [
+        7,
+        "postboot1_r",
+        6553600,
+        "ed39ba6eff9c8d80b62d0d809f09fdac711223dd60267d93b9a72e52d278bb30"
+      ],
+      [
+        8,
+        "postboot2_r",
+        131072,
+        "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+      ],
+      [
+        9,
+        "postboot3_r",
+        8257536,
+        "d998d27b652b31568a9d43de4091399710ec23f84aa304601c367ac59dab1253"
+      ],
+      [
+        10,
+        "postboot4_r",
+        131072,
+        "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+      ],
+      [
+        11,
+        "postboot5_r",
+        1835008,
+        "851fbcbf24eec2cfb8d8c09fc5095df28c1752a67380de818797a4601affc895"
+      ],
+      [
+        12,
+        "postboot1_r",
+        1966080,
+        "4340c411479f87158b7411428b1ab8156f4762be9c8ac60983b4f50b495bea12"
+      ],
+      [
+        13,
+        "postboot3_r",
+        3670016,
+        "ab2a9586db20ec673b88789bdc69a842e7d48f8c5d0e5e473aec872c1680b54f"
+      ],
+      [
+        14,
+        "postboot5_r",
+        1835008,
+        "e002c4ba173f4c23864305127180da287ead5a6d3a7c450cfd6325637f601983"
+      ],
+      [
+        18,
+        "eep_fix",
+        131072,
+        "21b2989216dda263f176020a43f2b9221b3c2bc026b3fbdb48537f9f9ca8749b"
+      ],
+      [
+        25,
+        "osdover",
+        15335424,
+        "2b0f24a011e5faa11df01208420d58e551f5decafcfa3553e2c2d1c3c6c909ca"
+      ],
+      [
+        26,
+        "osddata",
+        18612224,
+        "0631b0b2a09bd4e5d069eec23d6a39b24ff7128c9ee56592a6a93c3e4b86fece"
+      ],
+      [
+        31,
+        "muf_header",
+        131072,
+        "368118a0ce9b8b03744106f9322ec94f51d932071eb16edab2c6d9fbb134aac6"
+      ],
+      [
+        33,
+        "lens",
+        20971520,
+        "555040b9ef40ac269b6b520c6096d5ad78db5336a9ac599bf6b9f64b93cf8dc1"
+      ],
+      [
+        35,
+        "usbcharge",
+        131072,
+        "73a9b88ae937d3a33bdafc9bdf518f5aff57108d2db4f405b385ae9bc5be23b7"
+      ]
+    ]
+  },
+  "comparisons": {
+    "SL3P_500.lfu": {
+      "sha256": "a0952b31ba8d891780ef93cb642445cdff8276e9152631e51d2408321e906d5c",
+      "bytes": 201883136,
+      "model": "MC7251",
+      "version_bytes": "00050005",
+      "mode_fields": [
+        3,
+        3
+      ],
+      "count": 62,
+      "crc_ok": true,
+      "by_flags": {
+        "2": 15,
+        "3": 47
+      },
+      "directory": {
+        "start": 672,
+        "end_exclusive": 6452,
+        "length": 5780,
+        "sha256": "fe095fd6c811732d0f82f8b956eb8bd796db35544d72a62f0362b11cc42285d6",
+        "gap_size": 204,
+        "gap_all_zero": true,
+        "control_names": [
+          "digest_in_network_order",
+          "directory_only",
+          "omit_last_record",
+          "include_gap",
+          "last_name",
+          "last_hash",
+          "last_metadata",
+          "last_byte",
+          "change_signature"
+        ],
+        "pinned_signer_verified": true,
+        "per_record_controls": {
+          "tested": 62,
+          "accepted": []
+        },
+        "public_fingerprint_to_controls_accepted": {
+          "f7c6aa4672e65a5eb20bd87507f46b6cec0f88fb003d3fc313168348f357cb56": [],
+          "b4e0310ee76b39cd6c7f4f340823f80abfe40356bb70ab96bed9ea4fc9b32c3e": []
+        }
+      },
+      "relative_to_421": {
+        "changed_content_or_size": [
+          5,
+          6,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          18,
+          25,
+          26,
+          31,
+          33,
+          35
+        ],
+        "changed_flags": [],
+        "shifted": [
+          [
+            50,
+            51
+          ],
+          [
+            51,
+            52
+          ],
+          [
+            52,
+            53
+          ],
+          [
+            53,
+            54
+          ],
+          [
+            54,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            57,
+            58
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            59,
+            60
+          ],
+          [
+            60,
+            61
+          ]
+        ],
+        "unchanged_protected": [
+          1,
+          8,
+          10,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          32,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "same_stored_protected": [],
+        "same_metadata_protected": [],
+        "added": [
+          [
+            50,
+            "ext_ver"
+          ]
+        ],
+        "removed": [],
+        "verified_nonconstant": [],
+        "lut": [
+          [
+            43,
+            "lut_data",
+            8781824,
+            "verified_fill",
+            0
+          ]
+        ]
+      },
+      "changed_vs_422_common": [
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        18,
+        25,
+        26,
+        31,
+        33,
+        35
+      ],
+      "focus": [
+        [
+          1,
+          "loader1",
+          131072,
+          "2fec1d71c21276a7d42f5183bc0fceeb8f7b59f97d1ec7f87b8742b3a09a0d97"
+        ],
+        [
+          5,
+          "program",
+          46923776,
+          "b3367f64a1134a545128d6729b128da86be1a4f42013d3a9d60b0a1234151c43"
+        ],
+        [
+          6,
+          "compress_pr",
+          16777216,
+          "9b65e78c13efcc977a0befcc68f21db426dcd62b12b2d8565403404c053a5c34"
+        ],
+        [
+          7,
+          "postboot1_r",
+          6553600,
+          "bce59a6f5301f9fbd4d715cde17a31f8067290c5a00e7c0f5a09837c419dc470"
+        ],
+        [
+          8,
+          "postboot2_r",
+          131072,
+          "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+        ],
+        [
+          9,
+          "postboot3_r",
+          8257536,
+          "9146f303cde08d8743ea5c1b144a73d16e5445d8732ee049493667c3a51f4245"
+        ],
+        [
+          10,
+          "postboot4_r",
+          131072,
+          "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+        ],
+        [
+          11,
+          "postboot5_r",
+          1835008,
+          "cabed35149991ab7b9fc43513d572e0e3d164a4e148f39fbbfbbe9356f42f1e9"
+        ],
+        [
+          12,
+          "postboot1_r",
+          1966080,
+          "0c8c736d925419e484ea98ec9760aba878ae2c65c847c37a7e8a9c47793f3779"
+        ],
+        [
+          13,
+          "postboot3_r",
+          3670016,
+          "85313d7e8b58527b306a74fe31418d824d3057164c4d09c377c0346d30cc4314"
+        ],
+        [
+          14,
+          "postboot5_r",
+          1835008,
+          "9379ab78f03832147ee257d5a3df547de0485de8795d0595cc20c7681a41fca6"
+        ],
+        [
+          18,
+          "eep_fix",
+          131072,
+          "9ea4576681b901d7f323e87bc5518c5878e081ca4dea8bc79052830199077849"
+        ],
+        [
+          25,
+          "osdover",
+          15335424,
+          "6e2025e9d5174e7f86c5bd96277fb1b60d551c87e895168c7f71c6f721803b3f"
+        ],
+        [
+          26,
+          "osddata",
+          18612224,
+          "4a45f756f7ebc6e8a940e156a8b1c9068e440f2f3a8a70be370c157b10e2a2f6"
+        ],
+        [
+          31,
+          "muf_header",
+          131072,
+          "1c8d7487669f642891a77fb3cf6814e9c898c530b2ab914951e052ec96e49f19"
+        ],
+        [
+          33,
+          "lens",
+          20971520,
+          "b494d1d36d8285f121b47330618d2a291196f6fed20731a209ff8a2bfd576514"
+        ],
+        [
+          35,
+          "usbcharge",
+          131072,
+          "775315fd3cd55617a77a47c15b2f53697b30aa4f72efcbb3c8fa6fe2a33abe80"
+        ],
+        [
+          50,
+          "ext_ver",
+          131072,
+          "855d9471a72851d05236ce4cc4bdc41cfa376f0ac84212d820d8bf3242220125"
+        ]
+      ]
+    },
+    "SL3__500.lfu": {
+      "sha256": "1e69f636e33fa702593a7a7904d06b7da98e1cadcd0914f79837449105e794d9",
+      "bytes": 195329536,
+      "model": "MC7231",
+      "version_bytes": "00050005",
+      "mode_fields": [
+        3,
+        3
+      ],
+      "count": 62,
+      "crc_ok": true,
+      "by_flags": {
+        "2": 15,
+        "3": 47
+      },
+      "directory": {
+        "start": 672,
+        "end_exclusive": 6452,
+        "length": 5780,
+        "sha256": "04d4926680a245251bdccb761fd698a3b220faf596e13249ece765a96dde94d8",
+        "gap_size": 204,
+        "gap_all_zero": true,
+        "control_names": [
+          "digest_in_network_order",
+          "directory_only",
+          "omit_last_record",
+          "include_gap",
+          "last_name",
+          "last_hash",
+          "last_metadata",
+          "last_byte",
+          "change_signature"
+        ],
+        "pinned_signer_verified": false,
+        "per_record_controls": null,
+        "public_fingerprint_to_controls_accepted": {
+          "782f4c9cf5def89c5a145ace711515a7d5a8f4cdaa6af32b5e583f5d064284c6": [],
+          "d593944ec6a9d62876ab75c3601afa20de462c74cdd9cc3fd96902f35907ac2c": []
+        }
+      },
+      "relative_to_421": {
+        "changed_content_or_size": [
+          1,
+          5,
+          6,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          25,
+          26,
+          31,
+          33,
+          35,
+          38,
+          39,
+          40,
+          43,
+          44,
+          59
+        ],
+        "changed_flags": [],
+        "shifted": [
+          [
+            45,
+            46
+          ],
+          [
+            46,
+            47
+          ],
+          [
+            47,
+            48
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            51,
+            52
+          ],
+          [
+            52,
+            53
+          ],
+          [
+            53,
+            54
+          ],
+          [
+            54,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            56,
+            57
+          ],
+          [
+            57,
+            58
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            59,
+            60
+          ],
+          [
+            60,
+            61
+          ]
+        ],
+        "unchanged_protected": [
+          8,
+          10,
+          19,
+          20,
+          21,
+          22,
+          23,
+          32,
+          36,
+          37,
+          41,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ],
+        "same_stored_protected": [],
+        "same_metadata_protected": [],
+        "added": [
+          [
+            45,
+            "bt2_info"
+          ],
+          [
+            50,
+            "ext_ver"
+          ]
+        ],
+        "removed": [
+          [
+            49,
+            "dsh_adj"
+          ]
+        ],
+        "verified_nonconstant": [],
+        "lut": [
+          [
+            43,
+            "lut_data",
+            2228224,
+            "verified_fill",
+            0
+          ]
+        ]
+      },
+      "focus": [
+        [
+          1,
+          "loader1",
+          131072,
+          "a7ee9fb6ea7e0be9b80eaa20ee2c26265aca744e5d9d3bf6e2af8506be20f51e"
+        ],
+        [
+          5,
+          "program",
+          46923776,
+          "399ec9c7d9fc05284809c59e44b761c9a3468327e82ab880178a201276352a76"
+        ],
+        [
+          6,
+          "compress_pr",
+          16777216,
+          "87e4fd4226834736bc9cf6f1f1f87abd2304be526fd8f14f5e94cd26a8fe7d6f"
+        ],
+        [
+          7,
+          "postboot1_r",
+          6553600,
+          "7314fc70f63a0ddedde42954d29fbdf4db954843302ba9505d0e4b0421cdcfec"
+        ],
+        [
+          8,
+          "postboot2_r",
+          131072,
+          "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+        ],
+        [
+          9,
+          "postboot3_r",
+          8257536,
+          "cc5979561a5e7dd217d1bcae6dde47590bc52cc8c16b231b2f68d6d0f3ef87a8"
+        ],
+        [
+          10,
+          "postboot4_r",
+          131072,
+          "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+        ],
+        [
+          11,
+          "postboot5_r",
+          1835008,
+          "f814aaa41bbc9cfdec234ecae5f464706e4968ee34b4f5d3a2f1a21a9f8bae23"
+        ],
+        [
+          12,
+          "postboot1_r",
+          1966080,
+          "61da9fad0855439a0fdfa48b038e44565e698b099ce8963d41b3f392e8e275cf"
+        ],
+        [
+          13,
+          "postboot3_r",
+          3670016,
+          "bad1d0f17e9631a5bb51e71c8d7a202320f716b27f6c64d74c1e1ee45892cefb"
+        ],
+        [
+          14,
+          "postboot5_r",
+          1835008,
+          "319361d88d8d51269f9fad41881da637cd1efe6845f7d4876d3ca7915cd397b9"
+        ],
+        [
+          18,
+          "eep_fix",
+          131072,
+          "747c75586bb2519fdac335d6f5413d4d054e4460e1324d44278b09774663e4e1"
+        ],
+        [
+          25,
+          "osdover",
+          15335424,
+          "651f80c1e91082b76732ed2226085d6e23d8253bf49fc37aed20cde59e10064b"
+        ],
+        [
+          26,
+          "osddata",
+          18612224,
+          "d2156b6bcd3cad5b2f16cd6c145409c00c2c51c6403512cb289c98fb20febb98"
+        ],
+        [
+          31,
+          "muf_header",
+          131072,
+          "8423ba16a77a19e680f852bee6b73601d067bdcbef4737dfe879c50f13578c65"
+        ],
+        [
+          33,
+          "lens",
+          20971520,
+          "b494d1d36d8285f121b47330618d2a291196f6fed20731a209ff8a2bfd576514"
+        ],
+        [
+          35,
+          "usbcharge",
+          131072,
+          "7081aff8a571f5438d08ad39515658ba196c52db5539d5c2be38d1e6af5e4994"
+        ],
+        [
+          50,
+          "ext_ver",
+          131072,
+          "855d9471a72851d05236ce4cc4bdc41cfa376f0ac84212d820d8bf3242220125"
+        ]
+      ]
+    },
+    "SL3S_500.lfu": {
+      "sha256": "1771aa8d0c3790fff45a4b8d9d7ce5fff2c75f43fbfa50837e381e21b42f0777",
+      "bytes": 201752064,
+      "model": "MC7241",
+      "version_bytes": "00050005",
+      "mode_fields": [
+        3,
+        3
+      ],
+      "count": 61,
+      "crc_ok": true,
+      "by_flags": {
+        "2": 14,
+        "3": 47
+      },
+      "directory": {
+        "start": 672,
+        "end_exclusive": 6360,
+        "length": 5688,
+        "sha256": "20a1221393ce2b44313a2ea1c8364b367ffcc8865a3ddab47d4cfdf656aa0ebf",
+        "gap_size": 296,
+        "gap_all_zero": true,
+        "control_names": [
+          "digest_in_network_order",
+          "directory_only",
+          "omit_last_record",
+          "include_gap",
+          "last_name",
+          "last_hash",
+          "last_metadata",
+          "last_byte",
+          "change_signature"
+        ],
+        "pinned_signer_verified": false,
+        "per_record_controls": null,
+        "public_fingerprint_to_controls_accepted": {
+          "0226167b853d4d23c2f519d1f0698e59c418cac35518a11b1bc6b27385bc6146": [],
+          "dfff11c4ce66fccc9a137ea86bf6d6a531f61e8d4fc10eb894fc2f7c7c5e46a8": []
+        }
+      },
+      "relative_to_421": {
+        "changed_content_or_size": [
+          1,
+          5,
+          6,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          25,
+          26,
+          31,
+          33,
+          35,
+          38,
+          39,
+          40,
+          59
+        ],
+        "changed_flags": [],
+        "shifted": [],
+        "unchanged_protected": [
+          8,
+          10,
+          19,
+          20,
+          21,
+          22,
+          23,
+          32,
+          36,
+          37,
+          41,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ],
+        "same_stored_protected": [],
+        "same_metadata_protected": [],
+        "added": [
+          [
+            49,
+            "ext_ver"
+          ]
+        ],
+        "removed": [
+          [
+            49,
+            "dsh_adj"
+          ]
+        ],
+        "verified_nonconstant": [],
+        "lut": [
+          [
+            43,
+            "lut_data",
+            8781824,
+            "verified_fill",
+            0
+          ]
+        ]
+      },
+      "focus": [
+        [
+          1,
+          "loader1",
+          131072,
+          "6fb1bfad97bd4e6663d849247ac522ae703ea4be3778ee16dac405d1c073a9a3"
+        ],
+        [
+          5,
+          "program",
+          46923776,
+          "96cfb5ea55c23289835fb7781f7e8c92b0fba58372a54d2bda418c1048b9a1ea"
+        ],
+        [
+          6,
+          "compress_pr",
+          16777216,
+          "250aaaf4bd8c89a480c92b561e27a27d9a845cf9fbfdf9cf8daaafae138b758d"
+        ],
+        [
+          7,
+          "postboot1_r",
+          6553600,
+          "b2412aed6625c9017d2e14d966439faafcc5a5f58d6795c5ef39017ae1c3fe88"
+        ],
+        [
+          8,
+          "postboot2_r",
+          131072,
+          "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+        ],
+        [
+          9,
+          "postboot3_r",
+          8257536,
+          "52f3b93fdaceba48589f8699ade6e8d3564b31488806ba89042520da838b42b4"
+        ],
+        [
+          10,
+          "postboot4_r",
+          131072,
+          "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260"
+        ],
+        [
+          11,
+          "postboot5_r",
+          1835008,
+          "8db956b6dd0e77e1442a6c442bb9f9054c2b40f69601e0368816a1793e5e382f"
+        ],
+        [
+          12,
+          "postboot1_r",
+          1966080,
+          "a4d00678bf144fa0d2fa0b7ee5492016429f210e42c44f7ac1c64636f834b210"
+        ],
+        [
+          13,
+          "postboot3_r",
+          3670016,
+          "5b699b71906651ce15239d72ae9773d3ed77728a5548767ddbd3e7ba72184585"
+        ],
+        [
+          14,
+          "postboot5_r",
+          1835008,
+          "9e6965ce74221d4147e1f41a6c39597d11fef9722eab399f7c79937defac7f2e"
+        ],
+        [
+          18,
+          "eep_fix",
+          131072,
+          "de88be6a0318ac4eff5f452782f56a3492af9090ec633aaee8d02cd4a8dd1047"
+        ],
+        [
+          25,
+          "osdover",
+          15335424,
+          "c30844b86ee2661fd4ef620eb9d3ec9a1cda1a643ab01787dff10b755213d305"
+        ],
+        [
+          26,
+          "osddata",
+          18612224,
+          "0bcb988bb51b65354227771b0351528ef0db35f5e29e9df0ad89eda4bf496cfb"
+        ],
+        [
+          31,
+          "muf_header",
+          131072,
+          "eb91a6c9148843e5afa16033a7f50b589f9e9eae07f303d4bae33e4dbc09667d"
+        ],
+        [
+          33,
+          "lens",
+          20971520,
+          "b494d1d36d8285f121b47330618d2a291196f6fed20731a209ff8a2bfd576514"
+        ],
+        [
+          35,
+          "usbcharge",
+          131072,
+          "7081aff8a571f5438d08ad39515658ba196c52db5539d5c2be38d1e6af5e4994"
+        ],
+        [
+          49,
+          "ext_ver",
+          131072,
+          "855d9471a72851d05236ce4cc4bdc41cfa376f0ac84212d820d8bf3242220125"
+        ]
+      ]
+    }
+  },
+  "real_421_candidate_checks": {
+    "ff08": {
+      "section_index": 8,
+      "section_name": "postboot2_r",
+      "expected_size": 131072,
+      "candidate_size": 131072,
+      "expected_sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "candidate_sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "length_matches": true,
+      "sha256_matches": true,
+      "passes": true,
+      "directory_verified": true,
+      "package_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8"
+    },
+    "ff10": {
+      "section_index": 10,
+      "section_name": "postboot4_r",
+      "expected_size": 131072,
+      "candidate_size": 131072,
+      "expected_sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "candidate_sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "length_matches": true,
+      "sha256_matches": true,
+      "passes": true,
+      "directory_verified": true,
+      "package_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8"
+    },
+    "changed_ff08": {
+      "section_index": 8,
+      "section_name": "postboot2_r",
+      "expected_size": 131072,
+      "candidate_size": 131072,
+      "expected_sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "candidate_sha256": "eb93cc25314cf73283c1292cc6dbd700c1234f8420492652c692db157198962f",
+      "length_matches": true,
+      "sha256_matches": false,
+      "passes": false,
+      "directory_verified": true,
+      "package_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8"
+    },
+    "zero43": {
+      "section_index": 43,
+      "section_name": "lut_data",
+      "expected_size": 8781824,
+      "candidate_size": 8781824,
+      "expected_sha256": "6217bc4155fa384f23c6e11e7823877d36d13419e7941b5bcd25ed8e9d4644ee",
+      "candidate_sha256": "6217bc4155fa384f23c6e11e7823877d36d13419e7941b5bcd25ed8e9d4644ee",
+      "length_matches": true,
+      "sha256_matches": true,
+      "passes": true,
+      "directory_verified": true,
+      "package_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8"
+    },
+    "short43": {
+      "section_index": 43,
+      "section_name": "lut_data",
+      "expected_size": 8781824,
+      "candidate_size": 8781823,
+      "expected_sha256": "6217bc4155fa384f23c6e11e7823877d36d13419e7941b5bcd25ed8e9d4644ee",
+      "candidate_sha256": "6bdd328e6e94f7591546952287421f8fe59b8b313c82c6afbad109535c6a1cc1",
+      "length_matches": false,
+      "sha256_matches": false,
+      "passes": false,
+      "directory_verified": true,
+      "package_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8"
+    }
+  },
+  "lens500": {
+    "sha256": "aa4098704eba45926e70033c94860ccac9ed42ea3e91b8034019643b4235eee3",
+    "size": 7205527,
+    "records": 44,
+    "full_zero_padded_matches": [
+      "SL3P_500.lfu"
+    ]
+  }
+}
