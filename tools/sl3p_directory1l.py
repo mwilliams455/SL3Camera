@@ -8,6 +8,7 @@ payload decoding, device access, firmware writing or execution.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import struct
@@ -31,12 +32,16 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "evidence/SL3P_421_COMPARISON_BASELINE.json"
 SOURCES = {
     "SL3P_422.lfu": ("MC7251", "29efcbca8b6391964932ef560c492325f4866567303a84f8ecc623688dda4f31"),
-    "SL3P_500.lfu": ("MC7251", None),
+    "SL3P_500.lfu": ("MC7251", "a0952b31ba8d891780ef93cb642445cdff8276e9152631e51d2408321e906d5c"),
+    "SL3__500.lfu": ("MC7231", None),
+    "SL3S_500.lfu": ("MC7241", None),
     "SL3__420.lfu": ("MC7231", "120a43f442036f62c0092d8976342e264082cfd45f0c3e8471c705efb40a6bc5"),
     "SL3S_420.lfu": ("MC7241", "8b7b25c0cf4a0c6dfbada83010ddb1bf2babb3189b9ae3f116d6364956666330"),
     "Q3___411.lfu": ("DC1231", "c6eb3eab11b4388e26f2b9e8662393f696accf2436f44b55a159a7038b6e07a7"),
 }
 URL = "https://leica-camera.com/sites/default/files/"
+# The unique public fingerprint shared by the supplied 4.2.1 and official 5.0.0.
+SL3P_SIGNER = "b4e0310ee76b39cd6c7f4f340823f80abfe40356bb70ab96bed9ea4fc9b32c3e"
 
 
 def digest(data):
@@ -105,7 +110,28 @@ def fingerprint(point):
     return digest(b"".join(v.to_bytes(32, "little") for v in point)).hex()
 
 
-def extent_report(extent, sig, gap):
+def verify_equation(point, r, s, prehash):
+    """Second check of a validated public point using the ECDSA equation."""
+    if not (0 < r < N and 0 < s < N):
+        return False
+    inv = pow(s, -1, N)
+    check = add(mul(G, int.from_bytes(prehash, "big")*inv), mul(point, r*inv))
+    return check is not None and check[0] % N == r
+
+
+def check_records(point, r, s, extent):
+    """Change one bit in each record's expected hash, one record at a time."""
+    count = (len(extent) - 0x4c) // STRIDE
+    accepted = []
+    for i in range(count):
+        changed = bytearray(extent)
+        changed[0x4c + i*STRIDE + 28] ^= 1
+        if verifies(point, r, s, digest(changed)[::-1]):
+            accepted.append(i)
+    return {"tested": count, "accepted": accepted}
+
+
+def extent_report(extent, sig, gap, pinned=SL3P_SIGNER):
     """Use the GX9 convention as a hypothesis. No raw values are returned."""
     if len(extent) < 0x4c + STRIDE or len(sig) != 64:
         raise ValueError("short signed data or signature")
@@ -129,13 +155,23 @@ def extent_report(extent, sig, gap):
         altered[pos] ^= 1
         variants[tag] = digest(altered)[::-1]
     reports = {}
+    pinned_checks = None
     for point in candidates(r, s, h[::-1]):
         controls = {k: verifies(point, r, s, v) for k, v in variants.items()}
         controls["change_signature"] = verifies(point, r, s ^ 1, h[::-1])
-        reports[fingerprint(point)] = [k for k, accepted in controls.items() if accepted]
+        fp = fingerprint(point)
+        reports[fp] = [k for k, accepted in controls.items() if accepted]
+        if fp == pinned:
+            pinned_checks = check_records(point, r, s, extent)
+            if not verify_equation(point, r, s, h[::-1]):
+                raise ValueError("ECDSA equation and library disagree")
+            if reports[fp] or pinned_checks["accepted"]:
+                raise ValueError("unexpected accepted control")
     return {"start": INNER, "end_exclusive": INNER+len(extent), "length": len(extent),
             "sha256": h.hex(), "gap_size": len(gap), "gap_all_zero": not any(gap),
             "control_names": [*variants, "change_signature"],
+            "pinned_signer_verified": pinned_checks is not None,
+            "per_record_controls": pinned_checks,
             "public_fingerprint_to_controls_accepted": reports}
 
 
@@ -182,6 +218,17 @@ def baseline_compare(rows, base):
     return out
 
 
+def changes_from_422(records, base):
+    """Reuse the eight measured changes. Never reconstruct the 4.2.2 signature."""
+    archived = json.loads((ROOT/"evidence/research1l/archived_422.json").read_text())
+    old = copy.deepcopy(base)
+    for i, name, size, expected in archived["changes"]:
+        if old["sections"][i][:3] != [i, name, size]:
+            raise ValueError("4.2.2 baseline mismatch")
+        old["sections"][i][4] = expected
+    return baseline_compare(records, old)["changed_content_or_size"]
+
+
 def analyze(path, model=None, pin=None):
     inv = inspect(path)
     if pin is not None and inv["input_sha256"] != pin:
@@ -199,13 +246,25 @@ def analyze(path, model=None, pin=None):
         raise ValueError("repeated header mismatch")
     records = inv["sections"]
     base = json.loads(BASELINE.read_text())
-    return {"sha256": inv["input_sha256"], "bytes": fw.size, "model": inv["internal_identifier"],
+    directory = extent_report(h[INNER:end], h[0x220:0x260], h[end:])
+    if inv["input_sha256"] in (base["input_sha256"], SOURCES["SL3P_500.lfu"][1]):
+        if not directory["pinned_signer_verified"]:
+            raise ValueError("known SL3-P sample failed pinned verification")
+    out = {"sha256": inv["input_sha256"], "bytes": fw.size, "model": inv["internal_identifier"],
             "version_bytes": inv["raw_version_bytes_hex"],
             "mode_fields": [struct.unpack_from("<I", h, i)[0] for i in (0x2c, 0x34)],
             "count": n, "crc_ok": inv["crc32_region"]["matches"],
             "by_flags": inv["counts"]["by_flags"],
-            "directory": extent_report(h[INNER:end], h[0x220:0x260], h[end:]),
+            "directory": directory,
             "relative_to_421": baseline_compare(records, base)}
+    if inv["internal_identifier"] == "MC7251":
+        out["changed_vs_422_common"] = changes_from_422(records, base)
+    out["focus"] = [[r["index"], r["name"], r["size"], r["stored_sha256"]]
+                    for r in records if r["name"] in
+                    ("loader1", "program", "compress_pr", "ext_ver", "lens", "eep_fix",
+                     "muf_header", "usbcharge", "osdover", "osddata") or
+                    r["name"].startswith("postboot")]
+    return out
 
 
 def main():
@@ -218,6 +277,7 @@ def main():
         print(json.dumps(analyze(args.local), indent=2))
         return
     completed = 0
+    lens_targets = {}
     for name in args.official:
         model, pin = SOURCES[name]
         try:
@@ -229,9 +289,25 @@ def main():
             print("UNAVAILABLE", name, type(exc).__name__, getattr(exc, "code", ""), flush=True)
             continue
         print("DIRECTORY1L", name, json.dumps(report, separators=(",", ":")), flush=True)
+        for _, tag, size, h in report["focus"]:
+            if tag == "lens" and name.endswith("500.lfu") and report["directory"]["pinned_signer_verified"]:
+                lens_targets[name] = (size, h)
         completed += 1
     if not completed:
         raise SystemExit("No verified comparison input")
+    if "SL3P_500.lfu" in args.official and "SL3P_500.lfu" not in lens_targets:
+        raise SystemExit("Reference SL3-P 5.0.0 directory unavailable or unverified")
+    if lens_targets:
+        from sl3p_lens_records1g import parse_layout
+        try:
+            data = acquire(URL+"SLLens12.plf", None)
+            layout = parse_layout(data)
+            matches = [name for name, (size, h) in lens_targets.items()
+                       if len(data) <= size <= 32 << 20 and digest(data.ljust(size, b"\0")).hex() == h]
+            print("LENS1L", json.dumps(dict(sha256=digest(data).hex(), size=len(data),
+                  records=layout["record_count"], full_zero_padded_matches=matches)))
+        except (OSError, ValueError) as exc:
+            print("UNAVAILABLE SLLens12.plf", type(exc).__name__, getattr(exc, "code", ""))
 
 
 if __name__ == "__main__":

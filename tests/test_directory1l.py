@@ -40,6 +40,23 @@ class DirectoryTests(unittest.TestCase):
         other = ec.generate_private_key(ec.SECP256R1())
         self.assertFalse(points(self.a) & points(sample(other)))
 
+    def test_pin_and_individual_control(self):
+        report = d.extent_report(*self.a, pinned=self.expected)
+        self.assertTrue(report["pinned_signer_verified"])
+        self.assertEqual(report["per_record_controls"], {"tested": 3, "accepted": []})
+
+    def test_unmatched_pin(self):
+        self.assertFalse(d.extent_report(*self.a, pinned="")["pinned_signer_verified"])
+
+    def test_wrong_order_rejected(self):
+        data, sig, _ = self.a
+        r, s = (int.from_bytes(sig[i:i+32], "little") for i in (0, 32))
+        pub = self.key.public_key().public_numbers()
+        self.assertFalse(d.verify_equation((pub.x, pub.y), r, s, d.digest(data)))
+
+    def test_zero_s_rejected(self):
+        self.assertFalse(d.verify_equation(d.G, 1, 0, bytes(32)))
+
     def test_controls(self):
         out = d.extent_report(*self.a)
         self.assertEqual(len(out["control_names"]), 9)

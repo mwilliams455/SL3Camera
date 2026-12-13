@@ -1,0 +1,55 @@
+{
+  "source_sha256": "29efcbca8b6391964932ef560c492325f4866567303a84f8ecc623688dda4f31",
+  "origin": "https://github.com/mwilliams455/SL3Camera/actions/runs/36411222600/job/108891626716",
+  "notice": "Historical 1K CRC-checked 4.2.2 output. Only the following eight content hashes differ from 4.2.1. Directory signature not tested for 4.2.2.",
+  "changes": [
+    [
+      5,
+      "program",
+      46923776,
+      "db95eb1c3a648435d845157ea6ad155ea5ea939451e75ce621b0566a21ecfc24"
+    ],
+    [
+      6,
+      "compress_pr",
+      16777216,
+      "e3f58f88455d4b857d16f76ab5a02456a8afc40c72e0b06a5fd196bf3fedd5c4"
+    ],
+    [
+      7,
+      "postboot1_r",
+      6553600,
+      "07ebd37149e51b078c6e2c37d21a5567435947edfa865b85f22a3cb79f87a655"
+    ],
+    [
+      9,
+      "postboot3_r",
+      8257536,
+      "dd9eb095a0eb9011075fafd82220ca28d208ff2458338d0888f2731ca6c3abf7"
+    ],
+    [
+      11,
+      "postboot5_r",
+      1835008,
+      "aacad939536bfb8ec37d20c34a03183bce710867124c1c742d9474cbe254e70c"
+    ],
+    [
+      13,
+      "postboot3_r",
+      3670016,
+      "4d393df340ade3c2b9e411332c66949df622ec1bdc94035cfc2ebc47bc4025ea"
+    ],
+    [
+      18,
+      "eep_fix",
+      131072,
+      "6d3a9dac75926ea97a9a86d9795dc80bb8808ec25d59b1c4dc34fcce48170221"
+    ],
+    [
+      31,
+      "muf_header",
+      131072,
+      "4fd43e7c2fa3c0b90e9088b811c01183a61ecf975048f7c2199e1ccf918e6b35"
+    ]
+  ]
+}
