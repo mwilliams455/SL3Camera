@@ -1,0 +1,23 @@
+name: SL3-P 4.2.1 independent application search 1O
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/sl3p-application1o]
+    paths:
+      - 'tools/sl3p_recovery1o.py'
+      - 'tools/sl3p_short_member1o.py'
+      - 'tests/test_recovery1o.py'
+      - '.github/workflows/sl3p-recovery1o.yml'
+permissions: {contents: read}
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: python scripts/check_public_tree.py
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -q
+      - name: Test official SL3 source members against the archived 4.2.1 target
+        run: python tools/sl3p_short_member1o.py
