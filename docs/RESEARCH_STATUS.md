@@ -1,13 +1,12 @@
 # SL3-P research status
 
-**RESEARCH1M · 13 December 2026**
+**RESEARCH1N · 13 December 2026**
 
-[The component comparison](RESEARCH1M_REPORT.md) matches the entire 14 MiB recognition group from SL3-P 4.2.1 to the S1 II and S1R II inventories. The S5II and S5IIX each match five of nine entries. We have no readable weights or evidence that the cameras implement the same tracking behaviour.
+The [application study](RESEARCH1N_REPORT.md) checked 61 records from SL3-P 4.2.1 and 62 from SL3-P 5.0.0. The signed application section is 16 MiB in both. Neither file exposes a readable matching container or the comparison camera's tone-curve pattern. The 4.2.2 download returned HTTP 502. Only the historical CRC-checked inventory is available for that release.
 
-- The [replay job](https://github.com/mwilliams455/SL3Camera/actions/runs/49100795694) reproduced the four pinned comparisons. All 368 tests passed locally and on GitHub.
-- No camera loader, program, compressed application or fixed calibration section matched by complete identity. The blank LUT region has identical zero-filled counterparts in all four packages.
-- Treat the compressed application, section 6, as the first still-image lead. Require an exact signed candidate match, then verify the actual imaging path and control selection. Section 18 may hold calibration. Section 5 is a separate system-layout question.
-- The earlier Q3 address subtraction is insufficient to establish a file offset. The new checker tests one packed-layout hypothesis only after the section 5 identity matches.
-- The [1L study](RESEARCH1L_REPORT.md) verifies the SL3-P 4.2.1 and 5.0.0 directories under the same public fingerprint. The 4.2.2 comparison uses an archived CRC-checked inventory. The [1J study](RESEARCH1J_REPORT.md) covers the separate lens controller.
+- Both raw and outer-normalised 4.2.1 inputs failed the complete signed identity test. Direct LZ4 decompression of that input is ruled out for the tested layout.
+- The [final job](https://github.com/mwilliams455/SL3Camera/actions/runs/49102717122) passed all 395 tests and exactly reproduced the 5.0.0 survey. The local 4.2.1 rerun also matched.
+- The 2,048-byte header and the stable spacing between a reference curve and a style bank are Panasonic comparison evidence. The positive control uses synthetic data. No Leica coefficients, application code or active table selection have been recovered.
+- The [1M study](RESEARCH1M_REPORT.md) covers the nine matching network identities and the separate system program. [1L](RESEARCH1L_REPORT.md) covers directory signatures. [1J](RESEARCH1J_REPORT.md) covers the lens controller.
 
-The camera update reader and protected payload contents remain unresolved. There is no SL3-P renderer, tracking port, APK or M-series change. Keep 4.2.1 base stills first, then device-independent integration, optional Looks and video.
+Continue with the original 4.2.1 application. Validate a complete section 6 candidate, then trace a base still-mode selector and check section 18 calibration. Keep device-independent integration, Looks and video separate. No APK or M-series change.

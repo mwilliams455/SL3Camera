@@ -2,18 +2,17 @@
 
 SL3-P firmware research for a future device-independent photographic renderer.
 
-**Current research branch · RESEARCH1M**
+**Current research branch · RESEARCH1N**
 
-SL3-P 4.2.1 has nine recognition entries whose sizes and full expected hashes match both Lumix S1 II and S1R II. The four tested Lumix packages supplied no matching camera loader or application. The next still-rendering lead is the compressed application in section 6. Leica's application code, colour tables and AF control path remain unresolved.
+The original SL3-P 4.2.1 and official 5.0.0 packages have different signed identities for section 6, `compress_pr`. Removing the outer wrapper leaves the section protected. The read-only candidate checker tests a complete proposed section against its signed identity before attempting the related application's compression and colour layout.
 
-- [Component comparison and corrected file-layout assumption](docs/RESEARCH1M_REPORT.md)
+- [Application survey and colour evidence](docs/RESEARCH1N_REPORT.md)
+- [Measured section identities](evidence/research1n/surveys.json)
 - [Current status](docs/RESEARCH_STATUS.md)
-- [Measured camera inventories](evidence/research1m/cameras.json)
-- [Independent cross-checks](evidence/research1m/crosschecks.json)
-- [Signed SL3-P directories and verification method](docs/RESEARCH1L_REPORT.md)
-- [Published SL3 source inventory](evidence/research1l/sl3_oss.json)
+- [Recognition group and program layout](docs/RESEARCH1M_REPORT.md)
+- [Signed SL3-P directories](docs/RESEARCH1L_REPORT.md)
 
-Run `python -m unittest discover -s tests -q` with the dependencies from `requirements.txt`. All 368 tests passed locally and in CI. For the original package, run `python tools/sl3p_component_map1m.py --original "$SL3P_421"`. The target remains the original 4.2.1 still-image pipeline.
+With the dependencies in `requirements.txt`, run `python -m unittest discover -s tests -q`. All 395 tests passed locally and on GitHub. To check the private original, run `python tools/sl3p_compress_pr1n.py --package "$SL3P_421"`. The full-scale decompression test uses synthetic data. No Leica renderer or tracking code was recovered.
 
 Keep firmware, payloads, raw cryptographic fields, photos, Looks and credentials out of Git.
 
