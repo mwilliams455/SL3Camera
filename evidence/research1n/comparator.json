@@ -1,0 +1,108 @@
+{
+  "source": "S5IIX published measurements, not decrypted Leica code",
+  "sources": {
+    "release_diff": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/444-S5M2X_V21-V27_%E7%89%88%E6%9C%AC%E5%B7%AE%E5%88%86%E6%8A%A5%E5%91%8A.md",
+      "blob": "713d774c577d39d4562244f8ff42b7bbceb295f7"
+    },
+    "colour_table_inventory": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/delivery/443-S5M2X_V27-20261207/18_%E8%89%B2%E5%BD%A9%E8%A1%A8/color_tables_REPORT.md",
+      "blob": "9437b3e520e90c9c81b43f18dfd3d92e3d14b4a8"
+    },
+    "colour_table_semantics": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/delivery/443-S5M2X_V27-20261207/21_%E8%89%B2%E5%BD%A9%E8%AF%AD%E4%B9%89/color_semantics_REPORT.md",
+      "blob": "02464e503b37204036a3642ee9a92b72484ac5f1"
+    },
+    "tool_notes": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/af-research/tools/README.md",
+      "blob": "108f4879910f1eee22ab7ce19f42de10b09d531c"
+    },
+    "offset_trial": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/af-research/tools/unpack_v27.py",
+      "blob": "58f82745b56e50aa97be53658cbdb2ae494563a3"
+    }
+  },
+  "columns": [
+    "release",
+    "application_length",
+    "packed_length",
+    "last_changed_byte_from_preceding_version",
+    "first_vlog_offset",
+    "style_bank_offset"
+  ],
+  "series": [
+    [
+      "2.1.5",
+      62202700,
+      null,
+      null,
+      30599196,
+      30602732
+    ],
+    [
+      "2.2.5",
+      62399820,
+      null,
+      null,
+      30749484,
+      30753020
+    ],
+    [
+      "2.3.4",
+      62313804,
+      null,
+      null,
+      30664380,
+      30667916
+    ],
+    [
+      "2.4.6",
+      36097920,
+      14761717,
+      null,
+      30424496,
+      30428032
+    ],
+    [
+      "2.5.2",
+      36114560,
+      14761045,
+      14763764,
+      30441136,
+      30444672
+    ],
+    [
+      "2.6.1",
+      36053504,
+      14758890,
+      14763092,
+      30380080,
+      30383616
+    ],
+    [
+      "2.7.4",
+      36160000,
+      14783531,
+      14785578,
+      30485040,
+      30488576
+    ]
+  ],
+  "reference_27": {
+    "section_sha256": "cca4f437016c59720e6b950cebcafbc093f4613d41b6ffdca047e76d661fd5ce",
+    "record_bytes": 208,
+    "records": 126,
+    "distinct_y": 57,
+    "descriptor_bytes": 72,
+    "descriptor_count": 95,
+    "nonzero_pointers": 237,
+    "style_bytes": 1060,
+    "styles": 20,
+    "curve_start": 30462368,
+    "descriptor_start": 30455320,
+    "observed_pointer_offsets": [
+      3248,
+      6520
+    ]
+  }
+}

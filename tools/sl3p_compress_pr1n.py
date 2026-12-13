@@ -155,6 +155,38 @@ def matrix_run(data, start):
     return n
 
 
+def reference_relationships(data, start, entries, pairs):
+    """Relative geometry only. No model names or active control assignments inferred."""
+    n = len(entries)
+    if n < 17:
+        return {}
+    probe = entries[n-17:n-8]
+    anchor = len(probe) == 9 and len(set(probe)) == 1 and probe[0][0] == 771
+    out = {"repeated_771_at_minus_17": anchor, "adjacent_pairs_20": pairs == 20}
+    # A 95 x 72 byte descriptor table, then one record of unassigned space.
+    # The 2.7 comparator uses eight 64-bit pointers per descriptor, after two u32.
+    base = start - CURVE - 95*72
+    if n != 126 or base < 0:
+        return out
+    refs = {}
+    for i in range(95):
+        idx, _, *vec = struct.unpack_from("<II8Q",data,base+i*72)
+        if idx != i:
+            return out
+        for j,p in enumerate(vec):
+            if p:
+                refs[i,j] = p
+    if (45,1) not in refs:
+        return out
+    origin = refs[45,1]
+    if any(not 0 <= p-origin < n*CURVE or (p-origin)%CURVE for p in refs.values()):
+        return out
+    out["descriptor_pointers"] = len(refs)
+    out["reference_links"] = all(refs.get(k) == origin+record*CURVE for k,record in
+                                 [((45,0),1), ((90,4),26), ((26,0),109)])
+    return out
+
+
 def colour_profile(data):
     """Comparator signatures. Require contiguous validated curves, no fixed addresses."""
     headers = sum(data.count(tag) for tag in MAGICS)
@@ -180,7 +212,8 @@ def colour_profile(data):
             runs.append(dict(offset=hit.start(), curves=len(entries),
                              distinct_y=len({h for _,h in entries}),
                              endpoints=dict(sorted(Counter(str(y) for y,_ in entries).items())),
-                             adjacent_matrix_pairs=pairs))
+                             adjacent_matrix_pairs=pairs,
+                             relative_checks=reference_relationships(data,hit.start(),entries,pairs)))
             if len(runs)>64:
                 raise ValueError("excessive curve clusters")
     return {"header_occurrences":headers,"curve_runs":runs}
@@ -295,6 +328,8 @@ def main():
                     raise
                 continue
             result=survey(path)
+            if result["release"].replace(".", "") != name[5:8]:
+                raise ValueError("advertised name and pinned package differ")
             print("SURVEY1N",name,json.dumps(result,separators=(",",":")),flush=True)
 
 

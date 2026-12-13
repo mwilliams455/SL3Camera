@@ -1,0 +1,95 @@
+{
+  "measurements": [
+    {
+      "release": "4.2.1",
+      "package_sha256": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8",
+      "signed_directory": true,
+      "section": {
+        "index": 6,
+        "name": "compress_pr",
+        "size": 16777216,
+        "stored_sha256": "9f2dce3c11358b173cacb382876400d1642cd67bbbf19130e654960d7e294718"
+      },
+      "offset": 47061504,
+      "as_stored_sha256": "123487055999f37fa4467eba56a5e9a70d8dba17820046a06f3775f2d6b86644",
+      "normalised_sha256": "ba99c9161eac9d66c78643b53da95e29279212e866f0ab43c1c7dde3b1a1bae1",
+      "matches_signed_content": false,
+      "size_pair_plausible": false,
+      "zero_count_after_sizes": 5,
+      "trailing_ff": 0,
+      "byte_entropy": 7.9999876,
+      "wrapper_shapes": {
+        "0x200": 0,
+        "0x800": 0
+      },
+      "colour_profile": {
+        "header_occurrences": 0,
+        "curve_runs": []
+      },
+      "all_normalised_records": {
+        "count": 61,
+        "bytes": 201745408,
+        "full_421_section_hits": [],
+        "wrapper_shapes": {
+          "0x200": 0,
+          "0x800": 0
+        },
+        "curve_clusters": []
+      }
+    },
+    {
+      "release": "5.0.0",
+      "package_sha256": "a0952b31ba8d891780ef93cb642445cdff8276e9152631e51d2408321e906d5c",
+      "signed_directory": true,
+      "section": {
+        "index": 6,
+        "name": "compress_pr",
+        "size": 16777216,
+        "stored_sha256": "9b65e78c13efcc977a0befcc68f21db426dcd62b12b2d8565403404c053a5c34"
+      },
+      "offset": 47061504,
+      "as_stored_sha256": "792bb305fb99ef909f9091751602de0293370cec815411164421a4893db9408e",
+      "normalised_sha256": "2997e3646162a6b94932492c9980aeeb09d91d08e1d859515344ccd4bace4287",
+      "matches_signed_content": false,
+      "size_pair_plausible": false,
+      "zero_count_after_sizes": 9,
+      "trailing_ff": 0,
+      "byte_entropy": 7.9999886,
+      "wrapper_shapes": {
+        "0x200": 0,
+        "0x800": 0
+      },
+      "colour_profile": {
+        "header_occurrences": 0,
+        "curve_runs": []
+      },
+      "all_normalised_records": {
+        "count": 62,
+        "bytes": 201876480,
+        "full_421_section_hits": [],
+        "wrapper_shapes": {
+          "0x200": 0,
+          "0x800": 0
+        },
+        "curve_clusters": []
+      }
+    }
+  ],
+  "negative_controls_421": {
+    "as_stored": {
+      "exit": 2,
+      "message": "rejected: candidate does not match complete signed identity"
+    },
+    "normalised": {
+      "exit": 2,
+      "message": "rejected: candidate does not match complete signed identity"
+    }
+  },
+  "first_run": 49102371489,
+  "first_job": 151043204116,
+  "original_rechecked_locally": true,
+  "unavailable_from_vendor": [
+    "SL3P_421.lfu",
+    "SL3P_422.lfu"
+  ]
+}

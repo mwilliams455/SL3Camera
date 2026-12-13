@@ -164,3 +164,100 @@ class ShapeTests(unittest.TestCase):
 
     def test_original_pin(self):
         self.assertEqual(c.GOAL,"9f2dce3c11358b173cacb382876400d1642cd67bbbf19130e654960d7e294718")
+
+
+class IndependentControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+        root=Path(__file__).resolve().parents[1]/"evidence"
+        meta=json.loads((root/"research1n/comparator.json").read_text())
+        cls.series=meta["series"]
+        cls.ref=meta["reference_27"]
+        cls.camera=json.loads((root/"research1m/cameras.json").read_text())["S5m2XV27"]
+
+    def test_vendor_link(self):
+        row=next(r for r in self.camera["selected"] if r[1]=="compress_pr")
+        self.assertEqual(row[2],c.CAPACITY)
+        self.assertEqual(row[3],self.ref["section_sha256"])
+        self.assertNotEqual(row[3],c.GOAL)
+
+    def test_compare_release_boundaries(self):
+        implied=[right[3]+1-max(left[2],right[2])
+                 for left,right in zip(self.series[3:],self.series[4:])]
+        self.assertEqual(implied,[0x800]*3)
+        self.assertEqual([c.CAPACITY-x[2]-c.HEADER for x in self.series[3:]],
+                         [2013451,2014123,2016278,1991637])
+
+    def test_relative_location(self):
+        self.assertEqual(len({r[5] for r in self.series}),7)
+        for _,size,_,_,anchor,bank in self.series:
+            self.assertEqual(bank-anchor,17*c.CURVE)
+            self.assertLess(bank+20*c.STYLE,size)
+        self.assertEqual(self.ref["curve_start"]+126*c.CURVE,self.series[-1][5])
+        self.assertEqual(self.ref["descriptor_start"]+95*72+c.CURVE,self.ref["curve_start"])
+
+    def test_pointer_geometry(self):
+        slots=[(k//72,(k%72-8)//8) for k in self.ref["observed_pointer_offsets"]]
+        self.assertEqual(slots,[(45,0),(90,4)])
+
+    @staticmethod
+    def synthetic_bank(shift):
+        # Invented pointer origin, artificial samples and neutral matrices.
+        prefix=bytes(shift)
+        table=bytearray(95*72)
+        for i in range(95):
+            struct.pack_into("<I",table,i*72,i)
+        links={(45,1):0,(45,0):1,(90,4):26,(26,0):109}
+        for i in range(95):
+            for j in range(4):
+                if len(links)<237:
+                    links.setdefault((i,j),(i*4+j)%126)
+        for (i,j),rec in links.items():
+            struct.pack_into("<Q",table,i*72+8+8*j,0x90100000+rec*c.CURVE)
+        block=bytearray()
+        for i in range(126):
+            record=bytearray(curve(i==26))
+            if 109<=i<=117:
+                struct.pack_into("<H",record,206,771)
+            block.extend(record)
+        return bytearray(prefix+table+bytes(208)+block+style()*20)
+
+    def test_independent_of_file_position(self):
+        for shift in (0,1,32767):
+            bank=self.synthetic_bank(shift)
+            run=c.colour_profile(bank)["curve_runs"][0]
+            checks=run["relative_checks"]
+            self.assertTrue(checks["reference_links"] and checks["repeated_771_at_minus_17"])
+            self.assertEqual(checks["descriptor_pointers"],237)
+            bank[shift+0x1978]^=1
+            result=c.colour_profile(bank)["curve_runs"][0]["relative_checks"]
+            self.assertNotIn("reference_links",result)
+
+    def test_incorrect_link(self):
+        bank=self.synthetic_bank(0)
+        struct.pack_into("<Q",bank,0x1978,0x90100000+25*c.CURVE)
+        info=c.colour_profile(bank)["curve_runs"][0]
+        self.assertFalse(info["relative_checks"]["reference_links"])
+
+    @unittest.skipUnless(ctypes.util.find_library("lz4"),"optional independent compressor")
+    def test_full_scale_reference_geometry(self):
+        size=self.series[-1][1]
+        bank=self.synthetic_bank(0)
+        offset=self.ref["descriptor_start"]
+        raw=(bytes(offset)+bank).ljust(size,b"\0")
+        self.assertEqual(len(raw),36160000)
+        lib=ctypes.CDLL(ctypes.util.find_library("lz4"))
+        lib.LZ4_compress_default.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_int]
+        lib.LZ4_compress_default.restype=ctypes.c_int
+        dst=ctypes.create_string_buffer(c.CAPACITY-c.HEADER)
+        k=lib.LZ4_compress_default(raw,dst,size,len(dst))
+        self.assertGreater(k,0)
+        section=(struct.pack("<II",size,k).ljust(c.HEADER,b"\0")+dst.raw[:k]).ljust(c.CAPACITY,b"\xff")
+        self.assertEqual(c.wrapper_search(section),{"0x200":0,"0x800":1})
+        result=c.analyse_candidate(identity(section),section)
+        self.assertEqual(result["expanded_sha256"],c.digest(raw))
+        run=result["colour"]["curve_runs"][0]
+        self.assertEqual(run["offset"],self.ref["curve_start"])
+        self.assertEqual(run["adjacent_matrix_pairs"],20)
+        self.assertTrue(run["relative_checks"]["reference_links"])
