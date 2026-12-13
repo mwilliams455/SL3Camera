@@ -33,8 +33,8 @@ BASELINE = ROOT / "evidence/SL3P_421_COMPARISON_BASELINE.json"
 SOURCES = {
     "SL3P_422.lfu": ("MC7251", "29efcbca8b6391964932ef560c492325f4866567303a84f8ecc623688dda4f31"),
     "SL3P_500.lfu": ("MC7251", "a0952b31ba8d891780ef93cb642445cdff8276e9152631e51d2408321e906d5c"),
-    "SL3__500.lfu": ("MC7231", None),
-    "SL3S_500.lfu": ("MC7241", None),
+    "SL3__500.lfu": ("MC7231", "1e69f636e33fa702593a7a7904d06b7da98e1cadcd0914f79837449105e794d9"),
+    "SL3S_500.lfu": ("MC7241", "1771aa8d0c3790fff45a4b8d9d7ce5fff2c75f43fbfa50837e381e21b42f0777"),
     "SL3__420.lfu": ("MC7231", "120a43f442036f62c0092d8976342e264082cfd45f0c3e8471c705efb40a6bc5"),
     "SL3S_420.lfu": ("MC7241", "8b7b25c0cf4a0c6dfbada83010ddb1bf2babb3189b9ae3f116d6364956666330"),
     "Q3___411.lfu": ("DC1231", "c6eb3eab11b4388e26f2b9e8662393f696accf2436f44b55a159a7038b6e07a7"),
@@ -293,21 +293,25 @@ def main():
             if tag == "lens" and name.endswith("500.lfu") and report["directory"]["pinned_signer_verified"]:
                 lens_targets[name] = (size, h)
         completed += 1
-    if not completed:
-        raise SystemExit("No verified comparison input")
+    if completed != len(args.official):
+        raise SystemExit("At least one requested official input unavailable")
     if "SL3P_500.lfu" in args.official and "SL3P_500.lfu" not in lens_targets:
         raise SystemExit("Reference SL3-P 5.0.0 directory unavailable or unverified")
     if lens_targets:
         from sl3p_lens_records1g import parse_layout
         try:
             data = acquire(URL+"SLLens12.plf", None)
+            if digest(data).hex() != "aa4098704eba45926e70033c94860ccac9ed42ea3e91b8034019643b4235eee3":
+                raise ValueError("standalone lens release changed")
             layout = parse_layout(data)
             matches = [name for name, (size, h) in lens_targets.items()
                        if len(data) <= size <= 32 << 20 and digest(data.ljust(size, b"\0")).hex() == h]
             print("LENS1L", json.dumps(dict(sha256=digest(data).hex(), size=len(data),
                   records=layout["record_count"], full_zero_padded_matches=matches)))
+            if set(matches) != set(lens_targets):
+                raise ValueError("lens comparison did not match every target")
         except (OSError, ValueError) as exc:
-            print("UNAVAILABLE SLLens12.plf", type(exc).__name__, getattr(exc, "code", ""))
+            raise SystemExit("SLLens12 comparison failed: " + type(exc).__name__) from exc
 
 
 if __name__ == "__main__":
