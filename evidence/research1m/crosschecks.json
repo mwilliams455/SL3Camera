@@ -1,0 +1,216 @@
+{
+  "name": "RESEARCH1M",
+  "date": "2026-12-13",
+  "parent": "cf0146efcac60839e54a426a14aedc049a5e8e56",
+  "tested": "8400dcc871027f63b1aadb86349b3a9883831a6f",
+  "runs": {
+    "discovery": 49100067861,
+    "pinned": 49100576847,
+    "reproduction": 49100795694
+  },
+  "original": {
+    "signed": true,
+    "package": "b53a5aa7fe111c9f63b28e7cf889d8af5b5bc9397912738aba595e79923e47d8",
+    "checked": 61,
+    "directory": "23f6b6195ae456f93711b17c3a281edc2a0e1a208680eec9f33b97c66b01a727"
+  },
+  "negative_control": "The outer-normalized 4.2.1 program failed signed identity before layout parsing.",
+  "external_sources": {
+    "report_128": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/128-program%E7%BB%93%E6%9E%84%E4%B8%8Erootfs%E5%88%86%E6%9E%90.md",
+      "blob": "fc2e8fafe90173aaa1e1519594b4edfe447dd175"
+    },
+    "report_136": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/136-%E5%9B%BA%E4%BB%B6%E9%80%90%E9%83%A8%E5%88%86%E8%AF%A6%E8%A7%A3.md",
+      "blob": "fe3e51cd8999b7ba063b6f2e86c53242f3ad4c6c"
+    },
+    "report_152": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/152-%E8%89%B2%E5%BD%A9%E7%AE%A1%E7%BA%BF%E6%B7%B1%E6%8C%96%E4%B8%8E%E7%89%88%E6%9C%AC%E5%B7%AE%E5%88%86.md",
+      "blob": "3f882464ae8aaddadd41b5c29e3cd8a0eb37cbff"
+    },
+    "report_444": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/444-S5M2X_V21-V27_%E7%89%88%E6%9C%AC%E5%B7%AE%E5%88%86%E6%8A%A5%E5%91%8A.md",
+      "blob": "713d774c577d39d4562244f8ff42b7bbceb295f7"
+    },
+    "roster": {
+      "url": "https://github.com/doubleloves/lumix-s5m2x-research/blob/e4b6f6768d773861fd8fb29da487bfce1c7407fd/docs/ai-recognition/data/model_roster.csv",
+      "blob": "196aa87abbc2856f42b00e4154965b91ad5bd562"
+    }
+  },
+  "s5iix_27": {
+    "digest_list_reference_sha256": "4c82bcdd205461bfa431ec003445632cc3f49b66dabd677802f91d5ce04ec29f",
+    "digest_list_assembly": "Binary SHA-256 values in ascending index order, concatenated once, 58 x 32 bytes.",
+    "reported_roles_only": [
+      {
+        "index": 50,
+        "published_prefix": "6f8c3c074542db94",
+        "s5iix_role": "animal",
+        "sl3p_matching_index": 50
+      },
+      {
+        "index": 51,
+        "published_prefix": "7bcaadb2117535a8",
+        "s5iix_role": "human",
+        "sl3p_matching_index": null
+      },
+      {
+        "index": 52,
+        "published_prefix": "de5df9b9af213870",
+        "s5iix_role": "eye/face",
+        "sl3p_matching_index": null
+      },
+      {
+        "index": 53,
+        "published_prefix": "c999927b02641d75",
+        "s5iix_role": "car",
+        "sl3p_matching_index": 53
+      },
+      {
+        "index": 54,
+        "published_prefix": "0b65f1777fdcce85",
+        "s5iix_role": "motorcycle",
+        "sl3p_matching_index": 54
+      },
+      {
+        "index": 55,
+        "published_prefix": "307dceee9b047ab5",
+        "s5iix_role": "train",
+        "sl3p_matching_index": 55
+      },
+      {
+        "index": 56,
+        "published_prefix": "8ee84bc7b9e35db6",
+        "s5iix_role": "airplane",
+        "sl3p_matching_index": 56
+      }
+    ],
+    "reported_layout_only": {
+      "name": "program",
+      "size": 46923776,
+      "expected_sha256": "965f7129233513fbc3f9086c0cb6c70c86826e98c8ff455000dc7682957d46da",
+      "columns": [
+        "row",
+        "file_offset",
+        "size",
+        "sector_count",
+        "load_address"
+      ],
+      "rows": [
+        [
+          0,
+          512,
+          1726976,
+          3373,
+          17441120256
+        ],
+        [
+          1,
+          1727488,
+          0,
+          0,
+          17237540864
+        ],
+        [
+          2,
+          1727488,
+          309248,
+          604,
+          17181442048
+        ],
+        [
+          3,
+          2036736,
+          5625856,
+          10988,
+          17181966336
+        ],
+        [
+          4,
+          7662592,
+          26624,
+          52,
+          17199333376
+        ],
+        [
+          5,
+          7689216,
+          3497984,
+          6832,
+          17199398912
+        ],
+        [
+          6,
+          11187200,
+          19226624,
+          37552,
+          17203593216
+        ],
+        [
+          7,
+          30413824,
+          303104,
+          592,
+          0
+        ]
+      ],
+      "tail_size": 16206848,
+      "file_delta": 5625856,
+      "load_delta": 17367040,
+      "verified_against_decoded_bytes": false
+    }
+  },
+  "s1ii_14_archived_inventory": {
+    "source": "https://github.com/Siegfried82/lumix-s1m2-research/blob/8f625cfabb31e8a71177b86e2b63a69c686de5e8/analysis/inventory.json",
+    "blob": "4840f5f22b75c3c2321b5e77bbabff8e5985e515",
+    "package_sha256": "e91620854dd435131e03178076b486767cf9a3d2cfd62d173c537cb2afe9ea0f",
+    "matched": [
+      [
+        50,
+        50
+      ],
+      [
+        51,
+        51
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        53,
+        53
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        55,
+        55
+      ],
+      [
+        56,
+        56
+      ],
+      [
+        57,
+        57
+      ],
+      [
+        58,
+        59
+      ]
+    ]
+  },
+  "no_executable_or_model_recovered": true,
+  "sl3_oss_mc501": {
+    "job": "https://github.com/mwilliams455/SL3Camera/actions/runs/49099027270/job/151032642350",
+    "config": "u-boot/configs/pvc04v_MC501_defconfig",
+    "CONFIG_SYS_TEXT_BASE": "0x400180000",
+    "KERNEL_ADDRESS": "0x403700000",
+    "ZKERNEL_ADDRESS": "0x400200000",
+    "DTB_ADDRESS": "0x401290000"
+  },
+  "local_and_ci_tests": 368,
+  "reproduction_status": "success"
+}

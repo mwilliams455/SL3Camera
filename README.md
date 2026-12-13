@@ -2,18 +2,20 @@
 
 SL3-P firmware research for a future device-independent photographic renderer.
 
-**Current research branch · RESEARCH1L**
+**Current research branch · RESEARCH1M**
 
-One public P-256 point verifies the signed directories in SL3-P 4.2.1 and 5.0.0. Proposed decoded sections can now be checked against their signed sizes and hashes. The payload key, still-image renderer and APK remain unresolved.
+SL3-P 4.2.1 has nine recognition entries whose sizes and full expected hashes match both Lumix S1 II and S1R II. The four tested Lumix packages supplied no matching camera loader or application. The next still-rendering lead is the compressed application in section 6. Leica's application code, colour tables and AF control path remain unresolved.
 
-- [Directory signatures, comparisons and reproduction](docs/RESEARCH1L_REPORT.md)
+- [Component comparison and corrected file-layout assumption](docs/RESEARCH1M_REPORT.md)
 - [Current status](docs/RESEARCH_STATUS.md)
-- [Derived measurements](evidence/research1l/directory.json)
+- [Measured camera inventories](evidence/research1m/cameras.json)
+- [Independent cross-checks](evidence/research1m/crosschecks.json)
+- [Signed SL3-P directories and verification method](docs/RESEARCH1L_REPORT.md)
 - [Published SL3 source inventory](evidence/research1l/sl3_oss.json)
 
-Run `python -m unittest discover -s tests -q` with the dependencies from `requirements.txt`. All 337 tests passed on the pinned source run. To inspect a local SL3-P package, use `python tools/sl3p_directory1l.py --local "$PACKAGE"`.
+Run `python -m unittest discover -s tests -q` with the dependencies from `requirements.txt`. All 368 tests passed locally and in CI. For the original package, run `python tools/sl3p_component_map1m.py --original "$SL3P_421"`. The target remains the original 4.2.1 still-image pipeline.
 
-Keep firmware, payloads, raw cryptographic fields, photos, Looks and credentials out of Git. The original 4.2.1 still-image pipeline remains the primary target.
+Keep firmware, payloads, raw cryptographic fields, photos, Looks and credentials out of Git.
 
 ## Earlier work on lens firmware
 

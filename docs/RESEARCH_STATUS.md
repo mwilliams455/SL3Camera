@@ -1,12 +1,13 @@
 # SL3-P research status
 
-**RESEARCH1L · 13 December 2026**
+**RESEARCH1M · 13 December 2026**
 
-The [directory study](RESEARCH1L_REPORT.md) identifies the ECDSA P-256 signature on SL3-P 4.2.1 and 5.0.0. The signed-candidate checker verifies a proposed section against its signed size and SHA-256. The original 4.2.1 remains the renderer target.
+[The component comparison](RESEARCH1M_REPORT.md) matches the entire 14 MiB recognition group from SL3-P 4.2.1 to the S1 II and S1R II inventories. The S5II and S5IIX each match five of nine entries. We have no readable weights or evidence that the cameras implement the same tracking behaviour.
 
-- All 337 synthetic tests passed locally and on GitHub.
-- The 4.2.2 comparison uses the archived 1K inventory. Only 4.2.1 and 5.0.0 passed the fixed SL3-P signature check. No 4.2.2 signature was available.
-- The SL3 source package yielded no identified update reader. Its U-Boot and Linux archives matched the Q3 source archives exactly.
-- The camera loader, payload decryption, base still renderer and autofocus implementation remain unresolved. No APK or M-series changes.
+- The [replay job](https://github.com/mwilliams455/SL3Camera/actions/runs/49100795694) reproduced the four pinned comparisons. All 368 tests passed locally and on GitHub.
+- No camera loader, program, compressed application or fixed calibration section matched by complete identity. The blank LUT region has identical zero-filled counterparts in all four packages.
+- Treat the compressed application, section 6, as the first still-image lead. Require an exact signed candidate match, then verify the actual imaging path and control selection. Section 18 may hold calibration. Section 5 is a separate system-layout question.
+- The earlier Q3 address subtraction is insufficient to establish a file offset. The new checker tests one packed-layout hypothesis only after the section 5 identity matches.
+- The [1L study](RESEARCH1L_REPORT.md) verifies the SL3-P 4.2.1 and 5.0.0 directories under the same public fingerprint. The 4.2.2 comparison uses an archived CRC-checked inventory. The [1J study](RESEARCH1J_REPORT.md) covers the separate lens controller.
 
-Next, check independently readable camera components against the stable loader1 identity. For peripheral results see [1J](RESEARCH1J_REPORT.md). Keep the existing order of base still rendering, device-independent integration, optional Looks and video.
+The camera update reader and protected payload contents remain unresolved. There is no SL3-P renderer, tracking port, APK or M-series change. Keep 4.2.1 base stills first, then device-independent integration, optional Looks and video.
