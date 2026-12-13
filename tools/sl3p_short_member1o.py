@@ -130,6 +130,57 @@ def scan_tar(raw, counts):
             check_member(data,counts)
 
 
+def record_blocks(path):
+    """Bare block and reduced-header checks on spans of complete 4.2.1 records."""
+    from sl3p_compress_pr1n import package, TARGET
+    from sl3p_inspect import XOR_FF
+    inv,fw,_=package(path)
+    raw=path.read_bytes()
+    if not fw.inverted or sha256(raw).hexdigest()!=TARGET["input_sha256"]:
+        raise ValueError("original 4.2.1 required")
+    edges=sorted({s["file_offset"] for s in inv["sections"]}|{fw.size})
+    report={}
+    for name,src in [("as_stored",raw),("normalised",raw.translate(XOR_FF))]:
+        out=dict(sequences=0, fragments=0, bare_blocks=0, rebuilt_matches=[])
+        for i,a in enumerate(edges[:-1]):
+            for b in edges[i+1:]:
+                if b-a>CAPACITY:
+                    break
+                out["sequences"]+=1
+                for skip in (0,512,2048):
+                    if b-a<=skip:
+                        continue
+                    q=src[a+skip:b]
+                    for length in sorted({len(q),len(q.rstrip(b"\0")),len(q.rstrip(b"\xff"))}):
+                        if not 0<length<=CAPACITY-512:
+                            continue
+                        out["fragments"]+=1
+                        ok,match=frame_check(q[:length],CAPACITY,GOAL)
+                        out["bare_blocks"]+=int(ok)
+                        if match:
+                            out["rebuilt_matches"].append([a,b,skip,length,match])
+        report[name]=out
+    return report
+
+
+def current_control():
+    from sl3p_directory1l import URL, ROOT
+    ref=json.loads((ROOT/"evidence/research1l/directory.json").read_text())
+    release=ref["comparisons"]["SL3P_500.lfu"]
+    row=next(x for x in release["focus"] if x[0]==33)
+    if not release["directory"]["pinned_signer_verified"] or row[1]!="lens":
+        raise ValueError("missing signed lens reference")
+    sample=ref["lens500"]
+    lens=acquire(URL+"SLLens12.plf",sample["size"])
+    if sha256(lens).hexdigest()!=sample["sha256"]:
+        raise ValueError("published lens identity changed")
+    mode=evaluate(lens,row[2],row[3])
+    if mode!="pad_00":
+        raise ValueError("nonconstant reference failed")
+    return dict(release="5.0.0",section=33,source_bytes=len(lens),
+                target_bytes=row[2],match=mode)
+
+
 def official():
     try:
         lens=acquire(LENS_URL,SOURCE_BYTES)
@@ -157,8 +208,16 @@ def official():
     if counts["files"]!=115321 or counts["bytes"]!=1291406591:
         raise ValueError("source counts differ from inventory")
     return dict(source=SOURCE_HASH,target=GOAL,minimum=MIN_MEMBER,archives=len(members),
-                counts=dict(counts),lens_control=control)
+                counts=dict(counts),lens_control=control,current_lens=current_control())
 
 
 if __name__=="__main__":
-    print("RECOVERY1O",json.dumps(official(),separators=(",",":")))
+    import argparse
+    from pathlib import Path
+    parser=argparse.ArgumentParser(description=__doc__)
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--package",type=Path)
+    modes.add_argument("--official",action="store_true",help="default, official source comparison")
+    args=parser.parse_args()
+    result=record_blocks(args.package) if args.package else official()
+    print("RECOVERY1O",json.dumps(result,separators=(",",":")))
